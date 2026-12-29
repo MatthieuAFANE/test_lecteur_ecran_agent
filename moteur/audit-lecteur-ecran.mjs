@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { chargerConfig, chargerCritere, chargerRegistres, statutDe } from './lib/criteres.mjs';
 import { executerCollecteEtage1 } from './lib/collecte-etage1.mjs';
 import { executerCollecteLecteurEcran, resoudrePiloteAuto } from './lib/lecteur-ecran/index.mjs';
+import { executerCollecteUnifieeWorker } from './lib/lecteur-ecran/pilote-nvda-worker.mjs';
 import { preparerElementsCritere, construirePromptCritere, appelerAgentIa, validerEtSecuriserSortieAgent } from './lib/agent-rgaa.mjs';
 import { genererFichesEscalade, formaterFichesMarkdown, appliquerReponsesFermees } from './lib/escalade-humaine.mjs';
 
@@ -91,25 +92,54 @@ export async function executerAudit({
   for (const id of criteresIds) criteres.push(await chargerCritere(config, id));
   log(`Critères chargés depuis la fabrique : ${criteres.map(c => `${c.critere} (${c.version})`).join(', ')}`);
 
-  // 2. Étage 1 : Collecte Playwright DOM + AOM + États interactifs + Routeur d'entonnoir
-  const collecte = await executerCollecteEtage1(url, {
-    journal: log,
-    dossierCaptures: path.join(sortie, 'captures'),
-  });
+  // 2 & 3. Collecte Étage 1 + Étage 2 dans le MÊME environnement et le MÊME navigateur (Firefox)
+  // En mode `nvda-worker`, on délègue Étage 1 + Étage 2 ensemble au worker Windows pour garantir
+  // 100 % d'identité OS (Windows) + navigateur (Firefox) + lecteur d'écran (NVDA).
+  let collecte;
+  let resultatLecteurEcran;
 
-  // 3. Étage 2 : Pilote lecteur d'écran ciblé (uniquement sur les candidats du planEntonnoir)
-  const resultatLecteurEcran = await executerCollecteLecteurEcran({
-    pilote: piloteEffectif,
-    url,
-    parcours: collecte.planEntonnoir.parcoursEtage2,
-    baseReference,
-    fichierReplay: replayNvdaPath,
-    workerUrl: workerUrl || undefined,
-    workerToken,
-    journal: log,
-  });
+  if (piloteEffectif === 'nvda-worker') {
+    try {
+      collecte = await executerCollecteUnifieeWorker({
+        url,
+        workerUrl: workerUrl || undefined,
+        workerToken,
+        baseReference,
+        journal: log,
+      });
+      resultatLecteurEcran = collecte.renduLecteurEcran;
+    } catch (err) {
+      log(`Collecte unifiée worker impossible (${err.message}) → repli collecte locale Firefox + escalade Étage 3`);
+      collecte = await executerCollecteEtage1(url, { journal: log, dossierCaptures: path.join(sortie, 'captures') });
+      resultatLecteurEcran = await executerCollecteLecteurEcran({
+        pilote: 'nvda-worker',
+        url,
+        parcours: collecte.planEntonnoir.parcoursEtage2,
+        baseReference,
+        workerUrl: workerUrl || undefined,
+        workerToken,
+        journal: log,
+      });
+      collecte.renduLecteurEcran = resultatLecteurEcran;
+    }
+  } else {
+    collecte = await executerCollecteEtage1(url, {
+      journal: log,
+      dossierCaptures: path.join(sortie, 'captures'),
+    });
+    resultatLecteurEcran = await executerCollecteLecteurEcran({
+      pilote: piloteEffectif,
+      url,
+      parcours: collecte.planEntonnoir.parcoursEtage2,
+      baseReference,
+      fichierReplay: replayNvdaPath,
+      workerUrl: workerUrl || undefined,
+      workerToken,
+      journal: log,
+    });
+    collecte.renduLecteurEcran = resultatLecteurEcran;
+  }
 
-  collecte.renduLecteurEcran = resultatLecteurEcran;
   await writeFile(path.join(sortie, 'collecte.json'), JSON.stringify(collecte, null, 2), 'utf8');
 
   // 4. Appel des agents IA par critère (en parallèle pour la rapidité !)
@@ -119,7 +149,15 @@ export async function executerAudit({
     date: new Date().toISOString(),
     pilote: piloteEffectif,
     baseReference,
+    environnementCollecte: collecte.environnementCollecte || null,
     environnementLecteurEcran: resultatLecteurEcran.environnement,
+    coherenceEnvironnement: {
+      memeNavigateur: (collecte.environnementCollecte?.navigateur || '') === (resultatLecteurEcran.environnement?.navigateur || ''),
+      navigateurCollecte: collecte.environnementCollecte?.navigateur || null,
+      versionCollecte: collecte.environnementCollecte?.versionNavigateur || null,
+      navigateurAt: resultatLecteurEcran.environnement?.navigateur || null,
+      versionAt: resultatLecteurEcran.environnement?.versionNavigateur || null,
+    },
     ia,
     planEntonnoir: collecte.planEntonnoir,
     criteres: {},

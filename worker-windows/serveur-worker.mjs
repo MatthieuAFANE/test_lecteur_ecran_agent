@@ -13,12 +13,14 @@
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { executerCollecteEtage1 } from '../moteur/lib/collecte-etage1.mjs';
 import { executerPiloteNvdaWindows, verifierSanteNvda } from '../moteur/lib/lecteur-ecran/pilote-nvda-windows.mjs';
 
 export function creerServeurWorker({
   token = process.env.WORKER_TOKEN || '',
   nvdaHost = process.env.NVDA_DRIVER_HOST || '127.0.0.1',
   nvdaPort = Number(process.env.NVDA_DRIVER_PORT || 9234),
+  executerCollecte = executerCollecteEtage1,
   executerMesure = executerPiloteNvdaWindows,
   verifierSante = verifierSanteNvda,
   journal = m => console.log(`[worker-windows] ${m}`),
@@ -104,7 +106,41 @@ export function creerServeurWorker({
       }
     }
 
-    repondre(res, 404, { erreur: 'Route inconnue (utilisez GET /sante ou POST /mesurer)' });
+    // Route unifiée RGAA : exécute Étage 1 (extraction Firefox) ET Étage 2 (NVDA + Firefox)
+    // dans le MÊME environnement Windows + Firefox (cohérence totale de la base de référence RGAA).
+    if (req.method === 'POST' && req.url === '/collecter-et-mesurer') {
+      let payload;
+      try {
+        payload = await lireJson(req);
+      } catch (e) {
+        return repondre(res, 400, { erreur: `JSON invalide : ${e.message}` });
+      }
+      if (!payload.url) {
+        return repondre(res, 400, { erreur: 'Champ requis : url (string)' });
+      }
+      try {
+        const resultat = await enfiler(async () => {
+          journal(`Job unifié (Étage 1 + Étage 2) démarré : ${payload.url}`);
+          const collecte = await executerCollecte(payload.url, { journal });
+          const renduLecteurEcran = await executerMesure({
+            url: payload.url,
+            parcours: collecte.planEntonnoir.parcoursEtage2,
+            host: nvdaHost,
+            port: nvdaPort,
+            baseReference: payload.baseReference || 'rgaa-defaut',
+            journal,
+          });
+          collecte.renduLecteurEcran = renduLecteurEcran;
+          return collecte;
+        });
+        return repondre(res, 200, resultat);
+      } catch (e) {
+        journal(`Erreur job unifié : ${e.message}`);
+        return repondre(res, 500, { erreur: e.message });
+      }
+    }
+
+    repondre(res, 404, { erreur: 'Route inconnue (utilisez GET /sante, POST /mesurer ou POST /collecter-et-mesurer)' });
   });
 }
 

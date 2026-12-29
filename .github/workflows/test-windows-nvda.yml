@@ -17,10 +17,10 @@ jobs:
         with:
           node-version: 22
 
-      - name: Installer les dépendances & Playwright (Chromium + Firefox)
+      - name: Installer les dépendances & Playwright (Firefox uniquement, cohérent base RGAA)
         run: |
           npm install
-          npx playwright install chromium firefox
+          npx playwright install firefox
 
       - name: Exécuter les tests unitaires (fabrique-lot portable + worker HTTP + garde-fous)
         run: npm run test:unit

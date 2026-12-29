@@ -1,7 +1,8 @@
-// Étage 1 : Collecte Playwright commune (DOM, AOM, styles, masquages, tableaux, médias, états interactifs)
+// Étage 1 : Collecte Playwright sous Firefox (même moteur Gecko que la base de référence RGAA NVDA+Firefox / JAWS+Firefox)
 // + Routeur d'entonnoir qui identifie les seuls éléments ayant réellement besoin de l'Étage 2 (LECTEUR_ECRAN).
-import { chromium } from 'playwright';
+import { firefox } from 'playwright';
 import { mkdir } from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 
 // Injecté dans la page : extrait toutes les données utiles aux 4 critères du lot (1.3, 4.13, 5.6, 10.8)
@@ -245,59 +246,45 @@ function extrairePageDansNavigateur(selecteursSuivis = []) {
   };
 }
 
-// Extrait l'arbre d'accessibilité Chromium (CDP Accessibility.getFullAXTree) pour compléter NOM_ACCESSIBLE / ROLE.
-async function releverArbreAx(page) {
-  const cdp = await page.context().newCDPSession(page);
-  try {
-    await cdp.send('Accessibility.enable');
-    const { nodes } = await cdp.send('Accessibility.getFullAXTree');
-    const parBackendId = new Map();
-    for (const n of nodes) {
-      if (!n.backendDOMNodeId) continue;
-      parBackendId.set(n.backendDOMNodeId, {
-        ignore: !!n.ignored,
-        raisonsIgnore: (n.ignoredReasons || []).map(r => r.name),
-        role: n.role?.value || null,
-        nom: n.name?.value || '',
-        sourceNom: (n.name?.sources || []).find(s => !s.superseded && s.value?.value)?.type || null,
-        description: n.description?.value || '',
-        proprietes: Object.fromEntries((n.properties || []).map(p => [p.name, p.value?.value])),
-      });
-    }
-    return { cdp, parBackendId };
-  } catch {
-    return { cdp, parBackendId: new Map() };
-  }
+// Parse la première ligne d'un ariaSnapshot Playwright (ex. `- button "Couper" [pressed]`) en objet structuré.
+function parserPremiereLigneAriaSnapshot(snapshot) {
+  if (!snapshot || !snapshot.trim()) return null;
+  const premiere = snapshot.trim().split('\n')[0].trim();
+  const m = premiere.match(/^-\s+([a-zA-Z0-9_-]+)(?:\s+"((?:\\"|[^"])*)")?(.*)$/);
+  if (!m) return { brut: premiere };
+  const role = m[1];
+  const nom = (m[2] || '').replace(/\\"/g, '"');
+  const flags = [...(m[3] || '').matchAll(/\[([^\]]+)\]/g)].map(x => x[1]);
+  return { role, nom, etats: flags, brut: premiere };
 }
 
-async function enrichirAvecAx(page, elements) {
-  const { cdp, parBackendId } = await releverArbreAx(page);
-  try {
-    await cdp.send('DOM.enable');
-    for (const el of elements) {
-      try {
-        const handle = await page.locator(el.selecteur).first().elementHandle({ timeout: 500 });
-        if (!handle) continue;
-        const { objectId } = await cdp.send('DOM.resolveNode', {}).catch(() => ({}));
-        void objectId;
-        // Fallback fiable via Runtime.evaluate sur le sélecteur
-        const res = await cdp.send('Runtime.evaluate', {
-          expression: `document.querySelector(${JSON.stringify(el.selecteur)})`,
-          returnByValue: false,
-        });
-        if (res.result?.objectId) {
-          const { node } = await cdp.send('DOM.describeNode', { objectId: res.result.objectId });
-          if (node?.backendNodeId && parBackendId.has(node.backendNodeId)) {
-            el.ax = parBackendId.get(node.backendNodeId);
-          }
-        }
-        await handle.dispose();
-      } catch {
-        // Élément non résolu dans l'AOM
-      }
+// Extrait l'arbre ARIA natif de Firefox via `locator.ariaSnapshot()` (même moteur Gecko que NVDA+Firefox / Orca+Firefox).
+async function enrichirAvecAxFirefox(page, elements) {
+  for (const el of elements) {
+    try {
+      const loc = page.locator(el.selecteur).first();
+      const snap = await loc.ariaSnapshot({ timeout: 1000 });
+      const parsed = parserPremiereLigneAriaSnapshot(snap);
+      const vide = !snap || !snap.trim();
+      el.ax = {
+        moteur: 'Firefox (ariaSnapshot)',
+        ignore: vide || !el.exposeAuxTa,
+        raisonsIgnore: !el.exposeAuxTa ? (el.masques || []).map(m => m.cause) : [],
+        role: parsed?.role || null,
+        nom: parsed?.nom || '',
+        etats: parsed?.etats || [],
+        ariaSnapshot: (snap || '').slice(0, 600),
+      };
+    } catch {
+      el.ax = {
+        moteur: 'Firefox (ariaSnapshot)',
+        ignore: !el.exposeAuxTa,
+        raisonsIgnore: (el.masques || []).map(m => m.cause),
+        role: el.attributs?.role || null,
+        nom: el.attributs?.['aria-label'] || el.attributs?.alt || '',
+        etats: [],
+      };
     }
-  } finally {
-    await cdp.detach().catch(() => {});
   }
 }
 
@@ -437,8 +424,9 @@ export function planifierParcoursLecteurEcran(collecte) {
   return { etage1Suffisant, parcoursEtage2, opaquesEtage3 };
 }
 
-export async function executerCollecteEtage1(url, { journal = () => {}, dossierCaptures = null } = {}) {
-  const browser = await chromium.launch({ headless: true });
+export async function executerCollecteEtage1(url, { journal = () => { }, dossierCaptures = null } = {}) {
+  const browser = await firefox.launch({ headless: true });
+  const versionNavigateur = browser.version();
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'fr-FR' });
   const page = await context.newPage();
 
@@ -451,9 +439,9 @@ export async function executerCollecteEtage1(url, { journal = () => {}, dossierC
 
     // 1. État NORMAL
     const normal = await page.evaluate(extrairePageDansNavigateur);
-    await enrichirAvecAx(page, normal.elements);
+    await enrichirAvecAxFirefox(page, normal.elements);
     etats.push({ etat: 'NORMAL', action: null, ...normal });
-    journal(`Étage 1 (NORMAL) : ${normal.elements.length} éléments ciblés, ${normal.controles.length} contrôles`);
+    journal(`Étage 1 (NORMAL, Firefox ${versionNavigateur}) : ${normal.elements.length} éléments ciblés, ${normal.controles.length} contrôles`);
 
     // Captures optionnelles (page entière + éléments)
     if (dossierCaptures) {
@@ -495,7 +483,7 @@ export async function executerCollecteEtage1(url, { journal = () => {}, dossierC
           modalite = 'pointeur:click';
         }
         const releve = await p2.evaluate(extrairePageDansNavigateur, selecteursSuivis);
-        await enrichirAvecAx(p2, releve.elements);
+        await enrichirAvecAxFirefox(p2, releve.elements);
         etats.push({
           etat: `ACTION_${i + 1}_${ctrl.domId || 'ctrl'}`,
           action: { selecteur: ctrl.selecteur, domId: ctrl.domId, texte: ctrl.texte, modalite },
@@ -514,6 +502,13 @@ export async function executerCollecteEtage1(url, { journal = () => {}, dossierC
   const collecte = {
     url,
     date: new Date().toISOString(),
+    environnementCollecte: {
+      os: `${os.platform()} ${os.release()}`,
+      navigateur: 'Firefox',
+      versionNavigateur,
+      locale: 'fr-FR',
+      viewport: '1280x900',
+    },
     etats,
     captures,
   };

@@ -9,9 +9,9 @@ Write-Host "=== 1. Vérification Node.js (>= 22) ===" -ForegroundColor Cyan
 $nodeVer = node -v
 Write-Host "Node détecté : $nodeVer"
 
-Write-Host "`n=== 2. Installation des dépendances npm & navigateurs Playwright ===" -ForegroundColor Cyan
+Write-Host "`n=== 2. Installation des dépendances npm & navigateur Firefox (Playwright) ===" -ForegroundColor Cyan
 npm install
-npx playwright install chromium firefox
+npx playwright install firefox
 
 Write-Host "`n=== 3. Installation de l'add-on NVDA (rgaaAtDriver) ===" -ForegroundColor Cyan
 $nvdaAddons = Join-Path $env:APPDATA "nvda\addons"

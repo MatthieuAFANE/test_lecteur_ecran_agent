@@ -197,3 +197,36 @@ test('Parseur de secours nvda.log extrait proprement les phrases prononcées par
   assert.equal(phrases[0].texte, 'Tarifs des abonnements tableau avec 3 lignes et 2 colonnes');
   assert.equal(phrases[1].texte, 'Tarif mensuel colonne 2 12 euros');
 });
+
+test('Worker Windows unifié (POST /collecter-et-mesurer) : Étage 1 et Étage 2 sur même OS + même Firefox', async () => {
+  const { executerCollecteUnifieeWorker } = await import('../moteur/lib/lecteur-ecran/pilote-nvda-worker.mjs');
+  const serveur = creerServeurWorker({
+    token: 'tok-unifie',
+    executerCollecte: async url => ({
+      url,
+      environnementCollecte: { os: 'win32 10.0', navigateur: 'Firefox', versionNavigateur: '140.0' },
+      etats: [],
+      planEntonnoir: { etage1Suffisant: [], parcoursEtage2: [{ element: 'e2', critere: '1.3' }], opaquesEtage3: [] },
+    }),
+    executerMesure: async ({ parcours }) => ({
+      environnement: { os: 'Windows 11', navigateur: 'Firefox', versionNavigateur: '140.0', aideTechnique: 'NVDA', dansBaseReferenceRGAA: true },
+      parElement: Object.fromEntries(parcours.map(p => [p.element, { element: p.element, essais: [{ statut: 'restitution_constatee', annoncesBrutes: [] }] }])),
+      annoncesGlobales: [],
+    }),
+    journal: () => {},
+  });
+  await new Promise(resolve => serveur.listen(0, '127.0.0.1', resolve));
+  const { port } = serveur.address();
+  try {
+    const res = await executerCollecteUnifieeWorker({
+      url: 'http://exemple.test/',
+      workerUrl: `http://127.0.0.1:${port}`,
+      workerToken: 'tok-unifie',
+    });
+    assert.equal(res.environnementCollecte.navigateur, 'Firefox');
+    assert.equal(res.renduLecteurEcran.environnement.navigateur, 'Firefox');
+    assert.equal(res.environnementCollecte.versionNavigateur, res.renduLecteurEcran.environnement.versionNavigateur);
+  } finally {
+    serveur.close();
+  }
+});
