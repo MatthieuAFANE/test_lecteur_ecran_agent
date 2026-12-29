@@ -74,6 +74,11 @@ try {
       `verdict=${statutPrincipal.padEnd(3)} (attendu ${cas.statutsAcceptes.join('/')}) ` +
       `tags=${items.map(i => i.tag).join(', ')}`
     );
+    const atEl = elDom ? collecte.renduLecteurEcran?.parElement?.[elDom.id] : null;
+    const phrases = (atEl?.essais || []).flatMap(e => (e.annoncesBrutes || []).map(a => a.texte)).filter(Boolean);
+    if (phrases.length) {
+      console.log(`       ↳ Dit par ${collecte.renduLecteurEcran?.environnement?.aideTechnique || 'AT'} : ${phrases.slice(0, 4).map(p => `« ${p} »`).join(' | ')}`);
+    }
   }
 
   const m = rapport.metriquesAutonomie;

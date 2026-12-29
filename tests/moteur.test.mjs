@@ -184,3 +184,16 @@ test('Worker Windows HTTP : auth Bearer + file FIFO 1-job-à-la-fois + client di
     serveur.close();
   }
 });
+
+test('Parseur de secours nvda.log extrait proprement les phrases prononcées par NVDA', async () => {
+  const { parserLogNvda } = await import('../moteur/lib/lecteur-ecran/pilote-nvda-windows.mjs');
+  const extraitLog = [
+    "INFO - core.main (17:12:01.000): NVDA initialized",
+    "IO - speech.speech.speak (17:12:04.123) - MainThread (1234): Speaking ['Tarifs des abonnements', 'tableau', 'avec 3 lignes et 2 colonnes']",
+    "IO - speech.speech.speak (17:12:05.456) - MainThread (1234): Speaking ['Tarif mensuel', 'colonne 2', '12 euros']",
+  ].join('\n');
+  const phrases = parserLogNvda(extraitLog);
+  assert.equal(phrases.length, 2);
+  assert.equal(phrases[0].texte, 'Tarifs des abonnements tableau avec 3 lignes et 2 colonnes');
+  assert.equal(phrases[1].texte, 'Tarif mensuel colonne 2 12 euros');
+});

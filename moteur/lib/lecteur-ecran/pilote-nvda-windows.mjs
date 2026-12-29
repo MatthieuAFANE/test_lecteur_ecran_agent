@@ -4,6 +4,24 @@
 import net from 'node:net';
 import { firefox } from 'playwright';
 
+// Canal de secours : extrait les phrases prononcées depuis un fichier `nvda.log` (niveau Input/Output)
+// ou un collage du Visualiseur de parole NVDA.
+export function parserLogNvda(contenuBrut) {
+  const phrases = [];
+  for (const ligne of String(contenuBrut || '').split(/\r?\n/)) {
+    // Format standard nvda.log : "IO - speech.speech.speak (17:12:04.123) - MainThread: Speaking ['Tarifs', 'tableau']"
+    const m = ligne.match(/speech(?:\.speech)?\.speak\s*\(([\d:.]+)\)[^:]*:\s*(?:Speaking\s+)?(\[.*\])$/);
+    if (m) {
+      const horodatage = m[1];
+      const morceaux = [...m[2].matchAll(/'((?:\\'|[^'])*)'|"((?:\\"|[^"])*)"/g)]
+        .map(x => (x[1] ?? x[2] ?? '').replace(/\\'/g, "'").replace(/\\"/g, '"').trim())
+        .filter(Boolean);
+      if (morceaux.length) phrases.push({ horodatage, texte: morceaux.join(' ') });
+    }
+  }
+  return phrases;
+}
+
 export function appelNvdaRpc(host, port, method, params = {}, timeoutMs = 10000) {
   return new Promise((resolve, reject) => {
     const sock = net.createConnection({ host, port });
@@ -148,22 +166,30 @@ export async function executerPiloteNvdaWindows({
       const essais = [];
 
       if (item.typeParcours === 'CANVAS_OU_IMAGE_ARIA') {
-        await page.evaluate(sel => {
-          const el = document.querySelector(sel);
-          if (!el) return;
-          el.scrollIntoView({ block: 'center' });
-          if (el.tabIndex < 0) el.setAttribute('tabindex', '-1');
-          el.focus();
-        }, item.selecteur);
-        await page.waitForTimeout(800);
-        const { phrases } = await appelNvdaRpc(host, port, 'speech.getLog', {});
-        const objCourant = await appelNvdaRpc(host, port, 'rgaa.inspectCurrentObject', {}).catch(() => null);
+        // 1) Lecture réelle en tampon virtuel NVDA via treeInterceptor (même si non focusable au clavier !)
+        const lectureVirtuelle = domId
+          ? await appelNvdaRpc(host, port, 'rgaa.readByDomId', { domId, delayMs: 700 }).catch(() => null)
+          : null;
+        // 2) Complément focus si le tampon virtuel n'a rien vocalisé
+        let { phrases } = await appelNvdaRpc(host, port, 'speech.getLog', {});
+        if (!(phrases || []).length) {
+          await page.evaluate(sel => {
+            const el = document.querySelector(sel);
+            if (!el) return;
+            el.scrollIntoView({ block: 'center' });
+            if (el.tabIndex < 0) el.setAttribute('tabindex', '-1');
+            el.focus();
+          }, item.selecteur);
+          await page.waitForTimeout(700);
+          ({ phrases } = await appelNvdaRpc(host, port, 'speech.getLog', {}));
+        }
+        const objCourant = lectureVirtuelle?.objet || await appelNvdaRpc(host, port, 'rgaa.inspectCurrentObject', {}).catch(() => null);
         annoncesGlobales.push(...(phrases || []));
 
         const texteRestitue = (phrases || []).map(p => p.texte).join(' ').trim();
         const estRestitue = Boolean(texteRestitue || noeudInit?.nom || objCourant?.nom);
         essais.push({
-          commande: 'focus_element + lecture NVDA',
+          commande: lectureVirtuelle?.methode || 'focus_element + lecture NVDA',
           mode: 'tampon_virtuel_nvda',
           roleRestitue: objCourant?.role || noeudInit?.role || null,
           nomRestitue: objCourant?.nom || noeudInit?.nom || null,
@@ -172,6 +198,8 @@ export async function executerPiloteNvdaWindows({
           statut: estRestitue ? 'restitution_constatee' : 'absence_constatee',
         });
       } else if (item.typeParcours === 'TABLEAU_ARIA') {
+        await appelNvdaRpc(host, port, 'rgaa.setBrowseMode', { passThrough: false }).catch(() => {});
+        if (domId) await appelNvdaRpc(host, port, 'rgaa.readByDomId', { domId, delayMs: 600 }).catch(() => {});
         await page.evaluate(sel => {
           const el = document.querySelector(sel);
           if (!el) return;
@@ -180,10 +208,11 @@ export async function executerPiloteNvdaWindows({
           if (firstCell.tabIndex < 0) firstCell.setAttribute('tabindex', '-1');
           firstCell.focus();
         }, item.selecteur);
-        await page.waitForTimeout(600);
+        await page.waitForTimeout(500);
+        await appelNvdaRpc(host, port, 'rgaa.setBrowseMode', { passThrough: false }).catch(() => {});
         // Déplacements tableau natifs NVDA : Ctrl+Alt+Flèche droite puis Ctrl+Alt+Flèche bas
-        await appelNvdaRpc(host, port, 'interaction.sendGesture', { gesture: 'control+alt+rightArrow', delayMs: 600 }).catch(() => {});
-        await appelNvdaRpc(host, port, 'interaction.sendGesture', { gesture: 'control+alt+downArrow', delayMs: 600 }).catch(() => {});
+        await appelNvdaRpc(host, port, 'interaction.sendGesture', { gesture: 'control+alt+rightArrow', delayMs: 650 }).catch(() => {});
+        await appelNvdaRpc(host, port, 'interaction.sendGesture', { gesture: 'control+alt+downArrow', delayMs: 650 }).catch(() => {});
         const { phrases } = await appelNvdaRpc(host, port, 'speech.getLog', {});
         const objCourant = await appelNvdaRpc(host, port, 'rgaa.inspectCurrentObject', {}).catch(() => null);
         annoncesGlobales.push(...(phrases || []));
@@ -230,16 +259,8 @@ export async function executerPiloteNvdaWindows({
           await page.waitForTimeout(400);
           const ia2Apres = await appelNvdaRpc(host, port, 'rgaa.inspectByDomIds', { domIds: [domId] }).catch(() => ({ parDomId: {} }));
           noeudApres = domId ? (ia2Apres.parDomId?.[domId] || null) : null;
-          if (noeudApres) {
-            await page.evaluate(sel => {
-              const el = document.querySelector(sel);
-              const cible = el?.querySelector('p, a, button, h2, h3, span') || el;
-              if (cible) {
-                if (cible.tabIndex < 0) cible.setAttribute('tabindex', '-1');
-                cible.focus();
-              }
-            }, item.selecteur);
-            await page.waitForTimeout(700);
+          if (noeudApres && domId) {
+            await appelNvdaRpc(host, port, 'rgaa.readByDomId', { domId, delayMs: 700 }).catch(() => {});
           }
         }
         const { phrases } = await appelNvdaRpc(host, port, 'speech.getLog', {});
