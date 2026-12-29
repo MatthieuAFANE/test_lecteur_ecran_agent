@@ -1,0 +1,11 @@
+{
+  "description": "Exemple de retour humain sur une fiche d'escalade Étage 3 (choix fermé 1 clic → résolution à 0 token).",
+  "fiches": [
+    {
+      "ficheId": "H-01",
+      "critere": "4.13",
+      "code": "incompatible",
+      "commentaire": "Objet Flash non pris en charge sous Windows + Firefox + NVDA, aucune alternative équivalente disponible."
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Banc de test RGAA 4.1.2 — Lecteur d'écran et autonomie agent</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    section { border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+    .aria-table { display: table; border-collapse: collapse; width: 100%; margin: 0.75rem 0; }
+    .aria-row { display: table-row; }
+    .aria-cell, .aria-th { display: table-cell; border: 1px solid #94a3b8; padding: 0.4rem 0.6rem; }
+    .aria-th, .faux-th { font-weight: 700; background: #f1f5f9; }
+    table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; }
+    th, td { border: 1px solid #94a3b8; padding: 0.4rem 0.6rem; text-align: left; }
+    th { background: #f1f5f9; }
+    .alerte { background: #fef3c7; border-left: 4px solid #d97706; padding: 0.6rem 0.8rem; }
+    .lecteur { background: #f8fafc; border: 1px solid #94a3b8; padding: 0.8rem; border-radius: 6px; }
+    canvas { border: 1px solid #64748b; display: block; margin: 0.5rem 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Banc de test RGAA 4.1.2 — Pilote lecteur d'écran</h1>
+
+    <!-- ==================== CRITÈRE 1.3 : IMAGES & CANVAS ==================== -->
+    <section aria-labelledby="t-1-3">
+      <h2 id="t-1-3">1. Images et &lt;canvas&gt; (Critère 1.3)</h2>
+
+      <!-- Cas 1.3-A : Image HTML native simple (Étage 1 suffisant → C autonome) -->
+      <img
+        id="img-logo-ok"
+        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='40'><rect width='120' height='40' fill='%231d4ed8'/><text x='10' y='26' fill='white' font-size='16'>Mairie</text></svg>"
+        alt="Logo de la Mairie de Lyon"
+        width="120"
+        height="40"
+      >
+
+      <!-- Cas 1.3-B : Canvas porteur d'information avec alternative pertinente restituée (sans fallback interne masqué par role="img" → C sur 1.3.7/1.3.9, NA sur 1.3.8) -->
+      <canvas id="canvas-ca-ok" role="img" aria-label="Évolution du budget 2026 : 1,2 million d'euros en hausse de 12 %" width="280" height="70"></canvas>
+
+      <!-- Cas 1.3-C : Canvas avec nom de fichier comme alternative (Étage 2 → NC autonome) -->
+      <canvas id="canvas-nom-fichier-ko" role="img" aria-label="graph_export_v2_final.png" width="280" height="70">
+        graph_export_v2_final.png
+      </canvas>
+    </section>
+
+    <!-- ==================== CRITÈRE 5.6 : TABLEAUX ==================== -->
+    <section aria-labelledby="t-5-6">
+      <h2 id="t-5-6">2. Tableaux de données HTML vs ARIA (Critère 5.6)</h2>
+
+      <!-- Cas 5.6-A : Tableau HTML natif conforme (Étage 1 suffisant → C autonome) -->
+      <table id="table-natif-ok">
+        <caption>Fréquentation mensuelle de la médiathèque</caption>
+        <thead>
+          <tr>
+            <th scope="col">Mois</th>
+            <th scope="col">Visiteurs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Janvier</th>
+            <td>1 420</td>
+          </tr>
+          <tr>
+            <th scope="row">Février</th>
+            <td>1 680</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Cas 5.6-B : Tableau ARIA conforme 1 axe (columnheader uniquement → conforme 5.6.1 à 5.6.4 ; Étage 2 → C autonome) -->
+      <div id="table-aria-ok" class="aria-table" role="table" aria-label="Tarifs des abonnements">
+        <div class="aria-row" role="row">
+          <div class="aria-th" role="columnheader">Formule</div>
+          <div class="aria-th" role="columnheader">Tarif mensuel</div>
+        </div>
+        <div class="aria-row" role="row">
+          <div class="aria-cell" role="cell">Résident</div>
+          <div class="aria-cell" role="cell">12 euros</div>
+        </div>
+        <div class="aria-row" role="row">
+          <div class="aria-cell" role="cell">Extérieur</div>
+          <div class="aria-cell" role="cell">24 euros</div>
+        </div>
+      </div>
+
+      <!-- Cas 5.6-C : Tableau ARIA sans columnheader (en-têtes visuels codés en role="cell" → NC autonome) -->
+      <div id="table-aria-ko" class="aria-table" role="table" aria-label="Horaires d'ouverture">
+        <div class="aria-row" role="row">
+          <div class="aria-cell faux-th" role="cell">Jour</div>
+          <div class="aria-cell faux-th" role="cell">Matin</div>
+          <div class="aria-cell faux-th" role="cell">Après-midi</div>
+        </div>
+        <div class="aria-row" role="row">
+          <div class="aria-cell" role="cell">Lundi</div>
+          <div class="aria-cell" role="cell">9h - 12h</div>
+          <div class="aria-cell" role="cell">14h - 17h</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CRITÈRE 10.8 : CONTENUS CACHÉS ==================== -->
+    <section aria-labelledby="t-10-8">
+      <h2 id="t-10-8">3. Contenus cachés et restitution après action (Critère 10.8)</h2>
+
+      <!-- Cas 10.8-A : Ornement décoratif ignoré (Étage 1 → C autonome) -->
+      <p>Service certifié <span id="deco-icone-ok" aria-hidden="true">★</span> depuis 2024.</p>
+
+      <!-- Cas 10.8-B : Panneau caché au repos, révélé par bouton précédent au clavier et restitué (Étage 2 → C autonome) -->
+      <button id="btn-details-ok" type="button" aria-expanded="false" aria-controls="panneau-details-ok">
+        Afficher les horaires exceptionnels
+      </button>
+      <div id="panneau-details-ok" hidden>
+        <p>Le guichet reste ouvert en continu tous les mercredis de 8h30 à 18h.</p>
+      </div>
+
+      <!-- Cas 10.8-C : Information utile affichée visuellement mais bloquée par aria-hidden="true" (Étage 2 → NC autonome) -->
+      <p id="alerte-visible-masquee-ko" class="alerte" aria-hidden="true">
+        Attention : fermeture exceptionnelle du standard téléphonique vendredi à 15h.
+      </p>
+    </section>
+
+    <!-- ==================== CRITÈRE 4.13 : MÉDIAS & ZONES DYNAMIQUES ==================== -->
+    <section aria-labelledby="t-4-13">
+      <h2 id="t-4-13">4. Médias et compatibilité technologies d'assistance (Critère 4.13)</h2>
+
+      <!-- Cas 4.13-A : Lecteur audio accessible + contrôle aria-pressed + annonce live-region (Étage 2 → C autonome) -->
+      <div id="lecteur-audio-ok" class="lecteur" data-rgaa-lecteur="audio" role="region" aria-label="Lecteur du podcast municipal">
+        <audio id="audio-podcast-ok" controls aria-label="Podcast municipal numéro 12"></audio>
+        <button id="btn-mute-ok" type="button" aria-pressed="false" aria-controls="lecteur-audio-ok">
+          Couper le son du podcast
+        </button>
+        <div id="statut-lecteur-ok" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- Cas 4.13-B : Objet plug-in opaque (Étage 3 → escalade humaine prémâchée AV) -->
+      <object id="objet-flash-opaque-av" type="application/x-shockwave-flash" data="/media/visite-virtuelle.swf" width="300" height="100">
+        Visite virtuelle interactive du musée
+      </object>
+    </section>
+  </main>
+
+  <script>
+    // Dessine sur les 2 canvas pour qu'ils soient détectés comme réellement dessinés (pixels non transparents)
+    for (const id of ['canvas-ca-ok', 'canvas-nom-fichier-ko']) {
+      const c = document.getElementById(id);
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#e0f2fe';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = '#0369a1';
+      ctx.fillRect(20, 30, 50, 30);
+      ctx.fillRect(90, 15, 50, 45);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '14px sans-serif';
+      ctx.fillText(id === 'canvas-ca-ok' ? 'Budget 2026 : +12 %' : 'Données 2026', 155, 40);
+    }
+
+    // Accordéon 10.8-B
+    document.getElementById('btn-details-ok').addEventListener('click', function () {
+      const panel = document.getElementById('panneau-details-ok');
+      const ouvert = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', String(!ouvert));
+      panel.hidden = ouvert;
+    });
+
+    // Contrôle média + live region 4.13-A
+    document.getElementById('btn-mute-ok').addEventListener('click', function () {
+      const audio = document.getElementById('audio-podcast-ok');
+      const statut = document.getElementById('statut-lecteur-ok');
+      const coupe = this.getAttribute('aria-pressed') === 'true';
+      this.setAttribute('aria-pressed', String(!coupe));
+      audio.muted = !coupe;
+      statut.textContent = !coupe ? 'Son coupé pour le podcast municipal.' : 'Son rétabli pour le podcast municipal.';
+    });
+  </script>
+</body>
+</html>

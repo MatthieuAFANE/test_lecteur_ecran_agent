@@ -1,0 +1,19 @@
+{
+  "name": "test-lecteur-ecran-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PoC moteur d'audit RGAA 4.1.2 autonome avec pilote lecteur d'écran (Orca AT-SPI2 / NVDA at-driver) et escalade humaine prémâchée, branché sur les skills de rgaa-fabrique-test",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test:unit": "node --test tests/*.test.mjs",
+    "test:orca": "node banc-test/lancer-test.mjs --pilote orca-linux --ia aucune",
+    "test:e2e": "node banc-test/lancer-test.mjs --pilote orca-linux --ia claude",
+    "audit": "node moteur/audit-lecteur-ecran.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.64.1"
+  }
+}

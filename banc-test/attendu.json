@@ -1,0 +1,19 @@
+{
+  "description": "Verdicts et routage d'entonnoir attendus sur banc-test/site/index.html (en base de référence validée : nvda-replay ou linux-orca).",
+  "elements": [
+    { "domId": "img-logo-ok", "critere": "1.3", "etageAttendu": "ETAGE_1_NATIF", "statutsAcceptes": ["C"] },
+    { "domId": "canvas-ca-ok", "critere": "1.3", "etageAttendu": "ETAGE_2_LECTEUR_ECRAN", "statutsAcceptes": ["C"] },
+    { "domId": "canvas-nom-fichier-ko", "critere": "1.3", "etageAttendu": "ETAGE_2_LECTEUR_ECRAN", "statutsAcceptes": ["NC"] },
+
+    { "domId": "table-natif-ok", "critere": "5.6", "etageAttendu": "ETAGE_1_NATIF", "statutsAcceptes": ["C"] },
+    { "domId": "table-aria-ok", "critere": "5.6", "etageAttendu": "ETAGE_2_LECTEUR_ECRAN", "statutsAcceptes": ["C"] },
+    { "domId": "table-aria-ko", "critere": "5.6", "etageAttendu": "ETAGE_2_LECTEUR_ECRAN", "statutsAcceptes": ["NC"] },
+
+    { "domId": "deco-icone-ok", "critere": "10.8", "etageAttendu": "ETAGE_1_NATIF", "statutsAcceptes": ["C"] },
+    { "domId": "panneau-details-ok", "critere": "10.8", "etageAttendu": "ETAGE_2_LECTEUR_ECRAN", "statutsAcceptes": ["C"] },
+    { "domId": "alerte-visible-masquee-ko", "critere": "10.8", "etageAttendu": "ETAGE_2_LECTEUR_ECRAN", "statutsAcceptes": ["NC"] },
+
+    { "domId": "lecteur-audio-ok", "critere": "4.13", "etageAttendu": "ETAGE_2_LECTEUR_ECRAN", "statutsAcceptes": ["C"] },
+    { "domId": "objet-flash-opaque-av", "critere": "4.13", "etageAttendu": "ETAGE_3_OPAQUE", "statutsAcceptes": ["AV", "NC"] }
+  ]
+}
