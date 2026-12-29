@@ -1,0 +1,31 @@
+{
+  "critere": "10.8",
+  "regles": [
+    {
+      "id": "R1",
+      "portee": "page",
+      "si": [
+        {"mesure": "couverture_inventaire", "op": "=", "valeur": "complete"},
+        {"mesure": "nombre_candidats_masquage", "op": "=", "valeur": 0},
+        {"mesure": "nombre_occurrences", "op": "=", "valeur": 0},
+        {"mesure": "portions_opaques", "op": "vide"},
+        {"mesure": "lacunes_etats", "op": "vide"},
+        {"mesure": "declencheurs_relies_actifs", "op": "vide"},
+        {"mesure": "reponses_attendues_manquantes", "op": "vide"}
+      ],
+      "tag": "10.8.1-NA-AUCUN_CONTENU_CACHE",
+      "preuve": "constate"
+    }
+  ],
+  "agentSi": [
+    "Au moins un candidat de masquage existe, même si sa vocation, son effet ou son autonomie restent à établir.",
+    "Une portion, un document, un état, une chronologie ou une mesure nécessaire à l’inventaire est inconnu ou incomplet.",
+    "Une branche reliée reste active ou une réponse attendue manque.",
+    "La destination, la délimitation des occurrences, les copies, les contributions accessibles ou l’usage d’un cadre demandent une interprétation.",
+    "Une discordance ARIA exige de vérifier la vocation et l’état final.",
+    "Une commande, son antériorité, le focus, une autre voie possible, une restitution ou son attribution doivent être examinés.",
+    "Le périmètre ou une exclusion dépend d’une décision générale ou d’une déclaration.",
+    "Toute situation non tranchée par R1."
+  ],
+  "verificationAleatoire": 0.05
+}

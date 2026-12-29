@@ -1,0 +1,618 @@
+{
+  "critere": "1.3",
+  "regles": [
+    {
+      "id": "R1",
+      "portee": "page",
+      "si": [
+        { "mesure": "inventaire_images.nb_elements_1_3_1", "op": "=", "valeur": "0" },
+        { "mesure": "declencheurs_relies_actifs", "op": "vide" },
+        { "mesure": "reponses_attendues_manquantes", "op": "vide" }
+      ],
+      "tag": "1.3.1-NA-AUCUNE_IMAGE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R2",
+      "portee": "page",
+      "si": [
+        { "mesure": "inventaire_images.nb_elements_1_3_2", "op": "=", "valeur": "0" },
+        { "mesure": "declencheurs_relies_actifs", "op": "vide" },
+        { "mesure": "reponses_attendues_manquantes", "op": "vide" }
+      ],
+      "tag": "1.3.2-NA-AUCUNE_ZONE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R3",
+      "portee": "page",
+      "si": [
+        { "mesure": "inventaire_images.nb_elements_1_3_3", "op": "=", "valeur": "0" },
+        { "mesure": "declencheurs_relies_actifs", "op": "vide" },
+        { "mesure": "reponses_attendues_manquantes", "op": "vide" }
+      ],
+      "tag": "1.3.3-NA-AUCUN_BOUTON_IMAGE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R4",
+      "portee": "page",
+      "si": [
+        { "mesure": "inventaire_images.nb_elements_1_3_4", "op": "=", "valeur": "0" },
+        { "mesure": "declencheurs_relies_actifs", "op": "vide" },
+        { "mesure": "reponses_attendues_manquantes", "op": "vide" }
+      ],
+      "tag": "1.3.4-NA-AUCUNE_IMAGE_OBJET",
+      "preuve": "constate"
+    },
+    {
+      "id": "R5",
+      "portee": "page",
+      "si": [
+        { "mesure": "inventaire_images.nb_elements_1_3_5", "op": "=", "valeur": "0" },
+        { "mesure": "declencheurs_relies_actifs", "op": "vide" },
+        { "mesure": "reponses_attendues_manquantes", "op": "vide" }
+      ],
+      "tag": "1.3.5-NA-AUCUNE_IMAGE_EMBARQUEE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R6",
+      "portee": "page",
+      "si": [
+        { "mesure": "inventaire_images.nb_elements_1_3_6", "op": "=", "valeur": "0" },
+        { "mesure": "declencheurs_relies_actifs", "op": "vide" },
+        { "mesure": "reponses_attendues_manquantes", "op": "vide" }
+      ],
+      "tag": "1.3.6-NA-AUCUNE_IMAGE_VECTORIELLE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R7",
+      "portee": "page",
+      "si": [
+        { "mesure": "inventaire_images.nb_elements_1_3_7", "op": "=", "valeur": "0" },
+        { "mesure": "declencheurs_relies_actifs", "op": "vide" },
+        { "mesure": "reponses_attendues_manquantes", "op": "vide" }
+      ],
+      "tag": "1.3.7-NA-AUCUNE_IMAGE_BITMAP",
+      "preuve": "constate"
+    },
+    {
+      "id": "R8",
+      "portee": "page",
+      "si": [
+        { "mesure": "inventaire_images.nb_elements_1_3_7", "op": "=", "valeur": "0" },
+        { "mesure": "declencheurs_relies_actifs", "op": "vide" },
+        { "mesure": "reponses_attendues_manquantes", "op": "vide" }
+      ],
+      "tag": "1.3.8-NA-AUCUN_CONTENU_ALTERNATIF",
+      "preuve": "constate"
+    },
+    {
+      "id": "R9",
+      "portee": "page",
+      "si": [
+        { "mesure": "inventaire_images.nb_elements_1_3_9", "op": "=", "valeur": "0" },
+        { "mesure": "declencheurs_relies_actifs", "op": "vide" },
+        { "mesure": "reponses_attendues_manquantes", "op": "vide" }
+      ],
+      "tag": "1.3.9-NA-AUCUNE_IMAGE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R10",
+      "portee": "element",
+      "extraction": "images",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.1" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "source_et_valeur_alternative.a_alternative_textuelle", "op": "=", "valeur": "false" }
+      ],
+      "tag": "1.3.1-NA-SANS_ALTERNATIVE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R11",
+      "portee": "element",
+      "extraction": "images",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.1" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_lien", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.1-NA-IMAGE_LIEN",
+      "preuve": "constate"
+    },
+    {
+      "id": "R12",
+      "portee": "element",
+      "extraction": "images",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.1" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_bouton", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.1-NA-IMAGE_BOUTON",
+      "preuve": "constate"
+    },
+    {
+      "id": "R13",
+      "portee": "element",
+      "extraction": "zones_images_reactives",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.2" },
+        { "mesure": "statut_carte_image_reactive.carte_utilisee", "op": "=", "valeur": "false" }
+      ],
+      "tag": "1.3.2-NA-CARTE_NON_UTILISEE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R14",
+      "portee": "element",
+      "extraction": "zones_images_reactives",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.2" },
+        { "mesure": "statut_carte_image_reactive.carte_utilisee", "op": "=", "valeur": "true" },
+        { "mesure": "statut_carte_image_reactive.image_parente_masquee", "op": "=", "valeur": "false" },
+        { "mesure": "source_et_valeur_alternative.a_alternative_textuelle", "op": "=", "valeur": "false" }
+      ],
+      "tag": "1.3.2-NA-SANS_ALTERNATIVE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R15",
+      "portee": "element",
+      "extraction": "boutons_image",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.3" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "source_et_valeur_alternative.a_alternative_textuelle", "op": "=", "valeur": "false" }
+      ],
+      "tag": "1.3.3-NA-SANS_ALTERNATIVE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R16",
+      "portee": "element",
+      "extraction": "images_objet",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.4" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "source_et_valeur_alternative.a_alternative_textuelle", "op": "=", "valeur": "false" },
+        { "mesure": "presence_contenu_alternatif.a_contenu_alternatif_interne", "op": "=", "valeur": "false" },
+        { "mesure": "presence_contenu_alternatif.a_contenu_alternatif_adjacent_candidat", "op": "=", "valeur": "false" }
+      ],
+      "tag": "1.3.4-NA-SANS_ALTERNATIVE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R17",
+      "portee": "element",
+      "extraction": "images_objet",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.4" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_lien", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.4-NA-IMAGE_LIEN",
+      "preuve": "constate"
+    },
+    {
+      "id": "R18",
+      "portee": "element",
+      "extraction": "images_objet",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.4" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_bouton", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.4-NA-IMAGE_BOUTON",
+      "preuve": "constate"
+    },
+    {
+      "id": "R19",
+      "portee": "element",
+      "extraction": "images_embarquees",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.5" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "source_et_valeur_alternative.a_alternative_textuelle", "op": "=", "valeur": "false" },
+        { "mesure": "presence_contenu_alternatif.a_contenu_alternatif_adjacent_candidat", "op": "=", "valeur": "false" }
+      ],
+      "tag": "1.3.5-NA-SANS_ALTERNATIVE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R20",
+      "portee": "element",
+      "extraction": "images_embarquees",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.5" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_lien", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.5-NA-IMAGE_LIEN",
+      "preuve": "constate"
+    },
+    {
+      "id": "R21",
+      "portee": "element",
+      "extraction": "images_embarquees",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.5" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_bouton", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.5-NA-IMAGE_BOUTON",
+      "preuve": "constate"
+    },
+    {
+      "id": "R22",
+      "portee": "element",
+      "extraction": "images_vectorielles",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.6" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "source_et_valeur_alternative.a_alternative_textuelle", "op": "=", "valeur": "false" }
+      ],
+      "tag": "1.3.6-NA-SANS_ALTERNATIVE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R23",
+      "portee": "element",
+      "extraction": "images_vectorielles",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.6" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_lien", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.6-NA-IMAGE_LIEN",
+      "preuve": "constate"
+    },
+    {
+      "id": "R24",
+      "portee": "element",
+      "extraction": "images_vectorielles",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.6" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_bouton", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.6-NA-IMAGE_BOUTON",
+      "preuve": "constate"
+    },
+    {
+      "id": "R25",
+      "portee": "element",
+      "extraction": "images_bitmap",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.7" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "source_et_valeur_alternative.a_alternative_textuelle", "op": "=", "valeur": "false" },
+        { "mesure": "presence_contenu_alternatif.a_contenu_alternatif_interne", "op": "=", "valeur": "false" },
+        { "mesure": "presence_contenu_alternatif.a_contenu_alternatif_adjacent_candidat", "op": "=", "valeur": "false" }
+      ],
+      "tag": "1.3.7-NA-SANS_ALTERNATIVE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R26",
+      "portee": "element",
+      "extraction": "images_bitmap",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.7" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_lien", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.7-NA-IMAGE_LIEN",
+      "preuve": "constate"
+    },
+    {
+      "id": "R27",
+      "portee": "element",
+      "extraction": "images_bitmap",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.7" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_bouton", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.7-NA-IMAGE_BOUTON",
+      "preuve": "constate"
+    },
+    {
+      "id": "R28",
+      "portee": "element",
+      "extraction": "images_bitmap",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.7" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "presence_contenu_alternatif.a_contenu_alternatif_interne", "op": "=", "valeur": "false" }
+      ],
+      "tag": "1.3.8-NA-SANS_CONTENU_ALTERNATIF_INTERNE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R29",
+      "portee": "element",
+      "extraction": "images_bitmap",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.7" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_lien", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.8-NA-IMAGE_LIEN",
+      "preuve": "constate"
+    },
+    {
+      "id": "R30",
+      "portee": "element",
+      "extraction": "images_bitmap",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.7" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_bouton", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.8-NA-IMAGE_BOUTON",
+      "preuve": "constate"
+    },
+    {
+      "id": "R31",
+      "portee": "element",
+      "extraction": "images",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.1" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "source_et_valeur_alternative.a_alternative_textuelle", "op": "=", "valeur": "false" }
+      ],
+      "tag": "1.3.9-NA-SANS_ALTERNATIVE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R32",
+      "portee": "element",
+      "extraction": "images",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.1" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_lien", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.9-NA-IMAGE_LIEN",
+      "preuve": "constate"
+    },
+    {
+      "id": "R33",
+      "portee": "element",
+      "extraction": "images",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.1" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_bouton", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.9-NA-IMAGE_BOUTON",
+      "preuve": "constate"
+    },
+    {
+      "id": "R34",
+      "portee": "element",
+      "extraction": "zones_images_reactives",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.2" },
+        { "mesure": "statut_carte_image_reactive.carte_utilisee", "op": "=", "valeur": "false" }
+      ],
+      "tag": "1.3.9-NA-SANS_ALTERNATIVE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R35",
+      "portee": "element",
+      "extraction": "zones_images_reactives",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.2" },
+        { "mesure": "statut_carte_image_reactive.carte_utilisee", "op": "=", "valeur": "true" },
+        { "mesure": "statut_carte_image_reactive.image_parente_masquee", "op": "=", "valeur": "false" },
+        { "mesure": "source_et_valeur_alternative.a_alternative_textuelle", "op": "=", "valeur": "false" }
+      ],
+      "tag": "1.3.9-NA-SANS_ALTERNATIVE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R36",
+      "portee": "element",
+      "extraction": "boutons_image",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.3" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "source_et_valeur_alternative.a_alternative_textuelle", "op": "=", "valeur": "false" }
+      ],
+      "tag": "1.3.9-NA-SANS_ALTERNATIVE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R37",
+      "portee": "element",
+      "extraction": "images_objet",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.4" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "source_et_valeur_alternative.a_alternative_textuelle", "op": "=", "valeur": "false" },
+        { "mesure": "presence_contenu_alternatif.a_contenu_alternatif_interne", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.9-NA-CONTENU_ALTERNATIF_SEUL",
+      "preuve": "constate"
+    },
+    {
+      "id": "R38",
+      "portee": "element",
+      "extraction": "images_objet",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.4" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "source_et_valeur_alternative.a_alternative_textuelle", "op": "=", "valeur": "false" },
+        { "mesure": "presence_contenu_alternatif.a_contenu_alternatif_interne", "op": "=", "valeur": "false" },
+        { "mesure": "presence_contenu_alternatif.a_contenu_alternatif_adjacent_candidat", "op": "=", "valeur": "false" }
+      ],
+      "tag": "1.3.9-NA-SANS_ALTERNATIVE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R39",
+      "portee": "element",
+      "extraction": "images_objet",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.4" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_lien", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.9-NA-IMAGE_LIEN",
+      "preuve": "constate"
+    },
+    {
+      "id": "R40",
+      "portee": "element",
+      "extraction": "images_objet",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.4" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_bouton", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.9-NA-IMAGE_BOUTON",
+      "preuve": "constate"
+    },
+    {
+      "id": "R41",
+      "portee": "element",
+      "extraction": "images_embarquees",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.5" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "source_et_valeur_alternative.a_alternative_textuelle", "op": "=", "valeur": "false" },
+        { "mesure": "presence_contenu_alternatif.a_contenu_alternatif_adjacent_candidat", "op": "=", "valeur": "false" }
+      ],
+      "tag": "1.3.9-NA-SANS_ALTERNATIVE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R42",
+      "portee": "element",
+      "extraction": "images_embarquees",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.5" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_lien", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.9-NA-IMAGE_LIEN",
+      "preuve": "constate"
+    },
+    {
+      "id": "R43",
+      "portee": "element",
+      "extraction": "images_embarquees",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.5" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_bouton", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.9-NA-IMAGE_BOUTON",
+      "preuve": "constate"
+    },
+    {
+      "id": "R44",
+      "portee": "element",
+      "extraction": "images_vectorielles",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.6" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "source_et_valeur_alternative.a_alternative_textuelle", "op": "=", "valeur": "false" }
+      ],
+      "tag": "1.3.9-NA-SANS_ALTERNATIVE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R45",
+      "portee": "element",
+      "extraction": "images_vectorielles",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.6" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_lien", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.9-NA-IMAGE_LIEN",
+      "preuve": "constate"
+    },
+    {
+      "id": "R46",
+      "portee": "element",
+      "extraction": "images_vectorielles",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.6" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_bouton", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.9-NA-IMAGE_BOUTON",
+      "preuve": "constate"
+    },
+    {
+      "id": "R47",
+      "portee": "element",
+      "extraction": "images_bitmap",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.7" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "source_et_valeur_alternative.a_alternative_textuelle", "op": "=", "valeur": "false" },
+        { "mesure": "presence_contenu_alternatif.a_contenu_alternatif_interne", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.9-NA-CONTENU_ALTERNATIF_SEUL",
+      "preuve": "constate"
+    },
+    {
+      "id": "R48",
+      "portee": "element",
+      "extraction": "images_bitmap",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.7" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "source_et_valeur_alternative.a_alternative_textuelle", "op": "=", "valeur": "false" },
+        { "mesure": "presence_contenu_alternatif.a_contenu_alternatif_interne", "op": "=", "valeur": "false" },
+        { "mesure": "presence_contenu_alternatif.a_contenu_alternatif_adjacent_candidat", "op": "=", "valeur": "false" }
+      ],
+      "tag": "1.3.9-NA-SANS_ALTERNATIVE",
+      "preuve": "constate"
+    },
+    {
+      "id": "R49",
+      "portee": "element",
+      "extraction": "images_bitmap",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.7" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_lien", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.9-NA-IMAGE_LIEN",
+      "preuve": "constate"
+    },
+    {
+      "id": "R50",
+      "portee": "element",
+      "extraction": "images_bitmap",
+      "si": [
+        { "mesure": "inventaire_images.sous_test", "op": "=", "valeur": "1.3.7" },
+        { "mesure": "exposition_ta.masque_visuel_et_ta", "op": "=", "valeur": "false" },
+        { "mesure": "contexte_lien_bouton.est_seul_contenu_bouton", "op": "=", "valeur": "true" }
+      ],
+      "tag": "1.3.9-NA-IMAGE_BOUTON",
+      "preuve": "constate"
+    }
+  ],
+  "agentSi": [
+    "Tout élément graphique non masqué disposant d'une alternative textuelle exposée (et hors lien/bouton seul) : jugement de nature (porteuse d'information vs décoration, groupe d'images Note 2, CAPTCHA / image-test), pertinence de l'alternative (1.3.1 à 1.3.7), reprise du texte visible sur <input type=\"image\"> (1.3.3) et concision (1.3.9, le seuil de 80 caractères n'étant pas mécanique).",
+    "Tout <object>, <embed> ou <canvas> pourvu d'un contenu alternatif interne ou d'un contenu alternatif adjacent candidat : vérifier l'association explicite, qualifier la nature et juger la pertinence du contenu alternatif (1.3.4, 1.3.5, 1.3.7) ainsi que 1.3.9-NA-CONTENU_ALTERNATIF_SEUL pour un contenu adjacent seul.",
+    "Tout <canvas> pourvu d'un contenu alternatif interne entre <canvas> et </canvas> (hors lien/bouton seul) : juger d'abord s'il est porteur d'information (vs décoration, CAPTCHA/image-test ou tiers exempté) avant de poser 1.3.8-NC-CONTENU_ALTERNATIF_NON_EXPOSE, AV-HORS_OUTIL, 1.3.8-AV-BASE_REFERENCE_NON_DECLAREE ou de juger la restitution LECTEUR_ECRAN.",
+    "Toute image non chargée ou animée : vérifier s'il existe un NC manifeste sur un élément certainement informatif ou poser AV-IMAGE_NON_CHARGEE / AV-IMAGE_ANIMEE_INCOMPLETE.",
+    "Toute image portant une alternative pertinente uniquement par l'attribut title (Note 6) : poser AV-HORS_OUTIL sans LECTEUR_ECRAN, 1.3.1-AV-BASE_REFERENCE_NON_DECLAREE sans base déclarée, ou juger la restitution LECTEUR_ECRAN.",
+    "Tout élément issu d'un cadre ou script d'une autre origine : appliquer NA-TIERS_EXEMPTE si [aucun] à E-15, ou poser <sous-test>-AV-CROSS_ORIGIN_CONTENT avec siReponse si le verdict serait NC ou incertain sans réponse.",
+    "Tout déclencheur d'exploration relié au critère 1.3 resté actif sans réponse fermante, ou toute réponse client à recouper (Q-1.3-01 à Q-1.3-07, E-01 à E-16)."
+  ],
+  "verificationAleatoire": 0.05
+}

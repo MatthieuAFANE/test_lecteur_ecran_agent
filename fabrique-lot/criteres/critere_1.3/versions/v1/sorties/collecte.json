@@ -1,0 +1,508 @@
+{
+  "critere": "1.3",
+  "agent": "PAGE",
+  "extraction": [
+    {
+      "id": "images",
+      "cible": "Éléments <img> (y compris l'<img> d'un <picture>) et éléments portant le rôle WAI-ARIA img (dédoublonnés par inventaire_images vis-à-vis des balises dédiées aux tests 1.3.2 à 1.3.7).",
+      "selecteur": "img, [role~=\"img\" i]",
+      "pourquoi": "Sert aux tests 1.3.1 et 1.3.9 (ainsi qu'à fournir la capture parente des <area> du test 1.3.2) : relève la capture, les attributs d'alternative, le nom accessible, le contexte, les voisins, les enfants d'un conteneur role=\"img\" (note 2), la langue, le statut de chargement et le fichier (FICHIER), les informations d'animation (MEDIA), les styles/contenus générés CSS et l'initiateur pour CROSS_ORIGIN_CONTENT.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [
+        { "code": "SELECTEUR" },
+        { "code": "ID_ELEMENT" },
+        { "code": "BALISE" },
+        { "code": "ATTRIBUTS", "parametre": "alt, title, aria-label, aria-labelledby, aria-describedby, aria-hidden, role, src, srcset, sizes, usemap, ismap, width, height, loading, hidden, inert, id, class" },
+        { "code": "NOM_ACCESSIBLE" },
+        { "code": "DESCRIPTION_ACCESSIBLE" },
+        { "code": "ROLE" },
+        { "code": "EXPOSE_AUX_TA" },
+        { "code": "VISIBLE" },
+        { "code": "BOITE" },
+        { "code": "CAPTURE" },
+        { "code": "TEXTE" },
+        { "code": "TEXTE_VISIBLE" },
+        { "code": "ENFANTS", "parametre": "img, svg, canvas, object, embed, [role~=\"img\" i]" },
+        { "code": "CONTEXTE", "parametre": "5" },
+        { "code": "VOISINS" },
+        { "code": "IMAGE_DE_FOND" },
+        { "code": "CONTENU_GENERE" },
+        { "code": "LANGUE" },
+        { "code": "ORIGINE" },
+        { "code": "INITIATEUR", "parametre": "alt, title, aria-label, aria-labelledby, role, src, srcset" },
+        { "code": "CHAINE_CADRES" },
+        { "code": "APPARITION" },
+        { "code": "MEDIA" },
+        { "code": "FICHIER" },
+        { "code": "HTML", "parametre": "1500" }
+      ],
+      "justification": "Retrouver dans le document les images structurées au moyen d’un élément `<img>` (ou d’un élément possédant l’attribut WAI-ARIA `role=\"img\"`) pourvues d’une alternative textuelle ;"
+    },
+    {
+      "id": "zones_images_reactives",
+      "cible": "Zones (<area>) d'images réactives côté client, cliquables ou neutres.",
+      "selecteur": "area",
+      "pourquoi": "Sert aux tests 1.3.2 et 1.3.9 : permet d'évaluer l'alternative textuelle de chaque zone en la situant sur la capture de l'image parente (reliée via cartes_images_reactives) à l'aide de shape, coords et href/nohref.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [
+        { "code": "SELECTEUR" },
+        { "code": "ID_ELEMENT" },
+        { "code": "BALISE" },
+        { "code": "ATTRIBUTS", "parametre": "alt, title, aria-label, aria-labelledby, aria-describedby, aria-hidden, role, href, nohref, shape, coords, target, id" },
+        { "code": "NOM_ACCESSIBLE" },
+        { "code": "DESCRIPTION_ACCESSIBLE" },
+        { "code": "ROLE" },
+        { "code": "EXPOSE_AUX_TA" },
+        { "code": "VISIBLE" },
+        { "code": "BOITE" },
+        { "code": "CONTEXTE", "parametre": "5" },
+        { "code": "VOISINS" },
+        { "code": "LANGUE" },
+        { "code": "INITIATEUR", "parametre": "alt, title, aria-label, aria-labelledby, href, coords" },
+        { "code": "CHAINE_CADRES" },
+        { "code": "APPARITION" },
+        { "code": "HTML", "parametre": "1000" }
+      ],
+      "justification": "Retrouver dans le document les éléments `<area>` pourvus d’une alternative textuelle ;"
+    },
+    {
+      "id": "cartes_images_reactives",
+      "cible": "Éléments <map> reliant les zones <area> à leur image réactive parente via name/id et usemap.",
+      "selecteur": "map",
+      "pourquoi": "Sert au test 1.3.2 : CONTEXTE ne renvoyant pas les attributs name/id de <map>, cette extraction est indispensable pour savoir si une <map> est utilisée par un <img> ou <object> (usemap) et rapprocher chaque <area> de la capture de son image parente.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT"],
+      "donnees": [
+        { "code": "SELECTEUR" },
+        { "code": "ID_ELEMENT" },
+        { "code": "BALISE" },
+        { "code": "ATTRIBUTS", "parametre": "name, id" },
+        { "code": "ENFANTS", "parametre": "area" },
+        { "code": "CHAINE_CADRES" },
+        { "code": "HTML", "parametre": "2000" }
+      ],
+      "justification": "Image réactive côté client (attribut usemap) : image divisée en zones cliquables ou neutres (attribut nohref) ;"
+    },
+    {
+      "id": "boutons_image",
+      "cible": "Boutons de formulaire de type image (<input type=\"image\">, insensible à la casse).",
+      "selecteur": "input[type=\"image\" i]",
+      "pourquoi": "Sert aux tests 1.3.3 et 1.3.9 : relève la capture du bouton, ses sources d'alternative, le contexte du formulaire pour vérifier l'action décrite et la reprise du texte visible, l'initiateur pour CROSS_ORIGIN_CONTENT, FICHIER pour chargement_image et MEDIA pour détecter un bouton image animé (MEDIA ajouté par le juge).",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [
+        { "code": "SELECTEUR" },
+        { "code": "ID_ELEMENT" },
+        { "code": "BALISE" },
+        { "code": "ATTRIBUTS", "parametre": "alt, title, aria-label, aria-labelledby, aria-describedby, aria-hidden, role, src, value, name, disabled, form, formaction, width, height, hidden, id" },
+        { "code": "NOM_ACCESSIBLE" },
+        { "code": "DESCRIPTION_ACCESSIBLE" },
+        { "code": "ROLE" },
+        { "code": "ETATS_ARIA" },
+        { "code": "EXPOSE_AUX_TA" },
+        { "code": "VISIBLE" },
+        { "code": "BOITE" },
+        { "code": "CAPTURE" },
+        { "code": "CONTEXTE", "parametre": "5" },
+        { "code": "VOISINS" },
+        { "code": "LANGUE" },
+        { "code": "ORIGINE" },
+        { "code": "INITIATEUR", "parametre": "alt, title, aria-label, aria-labelledby, src" },
+        { "code": "CHAINE_CADRES" },
+        { "code": "APPARITION" },
+        { "code": "MEDIA" },
+        { "code": "FICHIER" },
+        { "code": "HTML", "parametre": "1000" }
+      ],
+      "justification": "Retrouver dans le document les éléments `<input>` pourvus de l’attribut `type=\"image\"` et d’une alternative textuelle ;"
+    },
+    {
+      "id": "images_objet",
+      "cible": "Éléments <object> susceptibles d'être une image objet (filtrés sur type=\"image/…\" ou Content-Type HTTP image/… par type_ressource_objet).",
+      "selecteur": "object",
+      "pourquoi": "Sert aux tests 1.3.4 et 1.3.9 (et 1.3.2 si usemap) : relève le type, la capture, les attributs d'alternative, le contenu alternatif interne (ENFANTS, TEXTE, HTML) et adjacent (VOISINS, aria-describedby), la langue, le statut de chargement et le fichier (FICHIER) et l'animation (MEDIA).",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [
+        { "code": "SELECTEUR" },
+        { "code": "ID_ELEMENT" },
+        { "code": "BALISE" },
+        { "code": "ATTRIBUTS", "parametre": "type, data, title, aria-label, aria-labelledby, aria-describedby, aria-hidden, role, width, height, usemap, hidden, id" },
+        { "code": "NOM_ACCESSIBLE" },
+        { "code": "DESCRIPTION_ACCESSIBLE" },
+        { "code": "ROLE" },
+        { "code": "EXPOSE_AUX_TA" },
+        { "code": "VISIBLE" },
+        { "code": "BOITE" },
+        { "code": "CAPTURE" },
+        { "code": "TEXTE" },
+        { "code": "TEXTE_VISIBLE" },
+        { "code": "ENFANTS", "parametre": "*" },
+        { "code": "CONTEXTE", "parametre": "5" },
+        { "code": "VOISINS" },
+        { "code": "LANGUE" },
+        { "code": "ORIGINE" },
+        { "code": "INITIATEUR", "parametre": "type, data, title, aria-label, aria-labelledby" },
+        { "code": "CHAINE_CADRES" },
+        { "code": "APPARITION" },
+        { "code": "MEDIA" },
+        { "code": "FICHIER" },
+        { "code": "HTML", "parametre": "4000" }
+      ],
+      "justification": "Retrouver dans le document les éléments `<object>` pourvus de l’attribut `type=\"image/…\"` et d’une alternative textuelle ;"
+    },
+    {
+      "id": "images_embarquees",
+      "cible": "Éléments <embed> susceptibles d'être une image embarquée (filtrés sur type=\"image/…\" ou Content-Type HTTP image/… par type_ressource_objet).",
+      "selecteur": "embed",
+      "pourquoi": "Sert aux tests 1.3.5 et 1.3.9 : relève le type, la capture, les attributs d'alternative, les voisins et aria-describedby pour retrouver un contenu alternatif adjacent ou <noembed> (<embed> étant un élément vide), la langue, le statut de chargement et le fichier (FICHIER) et l'animation (MEDIA).",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [
+        { "code": "SELECTEUR" },
+        { "code": "ID_ELEMENT" },
+        { "code": "BALISE" },
+        { "code": "ATTRIBUTS", "parametre": "type, src, title, aria-label, aria-labelledby, aria-describedby, aria-hidden, role, width, height, hidden, id" },
+        { "code": "NOM_ACCESSIBLE" },
+        { "code": "DESCRIPTION_ACCESSIBLE" },
+        { "code": "ROLE" },
+        { "code": "EXPOSE_AUX_TA" },
+        { "code": "VISIBLE" },
+        { "code": "BOITE" },
+        { "code": "CAPTURE" },
+        { "code": "CONTEXTE", "parametre": "5" },
+        { "code": "VOISINS" },
+        { "code": "LANGUE" },
+        { "code": "ORIGINE" },
+        { "code": "INITIATEUR", "parametre": "type, src, title, aria-label, aria-labelledby" },
+        { "code": "CHAINE_CADRES" },
+        { "code": "APPARITION" },
+        { "code": "MEDIA" },
+        { "code": "FICHIER" },
+        { "code": "HTML", "parametre": "2000" }
+      ],
+      "justification": "Retrouver dans le document les éléments `<embed>` pourvus de l’attribut `type=\"image/…\"` et d’une alternative textuelle ;"
+    },
+    {
+      "id": "images_vectorielles",
+      "cible": "Images vectorielles (<svg>) en ligne, y compris celles portant role=\"img\", ainsi que leurs enfants <title>, <desc>, <text>, <tspan>, <use> et <image>.",
+      "selecteur": "svg",
+      "pourquoi": "Sert aux tests 1.3.6 et 1.3.9 : relève les attributs ARIA, les enfants <title>/<text>/<tspan> (Note 4 du glossaire), <use> et <image> (détection de ressource externe non chargée, image ajouté par le juge), le nom accessible, la capture, le statut de chargement et le fichier des ressources externes (FICHIER), le contexte et l'initiateur.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [
+        { "code": "SELECTEUR" },
+        { "code": "ID_ELEMENT" },
+        { "code": "BALISE" },
+        { "code": "ATTRIBUTS", "parametre": "role, aria-label, aria-labelledby, aria-describedby, aria-hidden, title, width, height, viewBox, focusable, hidden, id, class" },
+        { "code": "NOM_ACCESSIBLE" },
+        { "code": "DESCRIPTION_ACCESSIBLE" },
+        { "code": "ROLE" },
+        { "code": "EXPOSE_AUX_TA" },
+        { "code": "VISIBLE" },
+        { "code": "BOITE" },
+        { "code": "CAPTURE" },
+        { "code": "TEXTE" },
+        { "code": "TEXTE_VISIBLE" },
+        { "code": "ENFANTS", "parametre": "title, desc, text, tspan, use, image" },
+        { "code": "CONTEXTE", "parametre": "5" },
+        { "code": "VOISINS" },
+        { "code": "LANGUE" },
+        { "code": "INITIATEUR", "parametre": "aria-label, aria-labelledby, role" },
+        { "code": "CHAINE_CADRES" },
+        { "code": "APPARITION" },
+        { "code": "FICHIER" },
+        { "code": "HTML", "parametre": "4000" }
+      ],
+      "justification": "Retrouver dans le document les éléments `<svg>` pourvus d’une alternative textuelle ;"
+    },
+    {
+      "id": "images_bitmap",
+      "cible": "Images bitmap (<canvas>), leur alternative textuelle, leur contenu alternatif interne (enfants entre <canvas> et </canvas>) ou adjacent et leurs écouteurs d'interaction.",
+      "selecteur": "canvas",
+      "pourquoi": "Sert aux tests 1.3.7, 1.3.8 et 1.3.9 : ENFANTS (*) et leur exposition aux TA contrôlent la présence, la pertinence et la restitution du contenu interne ; VOISINS repère un tableau alternatif adjacent ; ECOUTEURS et tabindex détectent un canevas interactif (INTERACTIVE_CANVAS).",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [
+        { "code": "SELECTEUR" },
+        { "code": "ID_ELEMENT" },
+        { "code": "BALISE" },
+        { "code": "ATTRIBUTS", "parametre": "title, aria-label, aria-labelledby, aria-describedby, aria-hidden, role, width, height, tabindex, hidden, id" },
+        { "code": "NOM_ACCESSIBLE" },
+        { "code": "DESCRIPTION_ACCESSIBLE" },
+        { "code": "ROLE" },
+        { "code": "EXPOSE_AUX_TA" },
+        { "code": "VISIBLE" },
+        { "code": "BOITE" },
+        { "code": "CAPTURE" },
+        { "code": "TEXTE" },
+        { "code": "TEXTE_VISIBLE" },
+        { "code": "ENFANTS", "parametre": "*" },
+        { "code": "CONTEXTE", "parametre": "5" },
+        { "code": "VOISINS" },
+        { "code": "ECOUTEURS" },
+        { "code": "LANGUE" },
+        { "code": "INITIATEUR", "parametre": "title, aria-label, aria-labelledby, role" },
+        { "code": "CHAINE_CADRES" },
+        { "code": "APPARITION" },
+        { "code": "HTML", "parametre": "4000" }
+      ],
+      "justification": "Retrouver dans le document les éléments `<canvas>` pourvus d’un contenu alternatif entre les balises `<canvas>` et `</canvas>` ;"
+    },
+    {
+      "id": "conteneurs_interactifs_images",
+      "cible": "Liens (a[href], rôle link) et boutons (<button>, rôle button) contenant au moins un élément graphique du critère.",
+      "selecteur": "a[href]:has(img, object, embed, canvas, svg, [role~=\"img\" i]), [role~=\"link\" i]:has(img, object, embed, canvas, svg, [role~=\"img\" i]), button:has(img, object, embed, canvas, svg, [role~=\"img\" i]), [role~=\"button\" i]:has(img, object, embed, canvas, svg, [role~=\"img\" i])",
+      "pourquoi": "Sert à l'étape C (mesure contexte_lien_bouton) : permet de déterminer avec certitude si une image est le seul contenu d'un lien ou d'un bouton (absence de tout autre texte visible ou exposé, via TEXTE, TEXTE_VISIBLE et CONTENU_GENERE, et d'autre image avec alternative) et de distinguer un bouton de formulaire d'un bouton contrôlé par script (ECOUTEURS).",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT"],
+      "donnees": [
+        { "code": "SELECTEUR" },
+        { "code": "ID_ELEMENT" },
+        { "code": "BALISE" },
+        { "code": "ATTRIBUTS", "parametre": "href, type, role, aria-label, aria-labelledby, title, form, onclick" },
+        { "code": "NOM_ACCESSIBLE" },
+        { "code": "ROLE" },
+        { "code": "TEXTE" },
+        { "code": "TEXTE_VISIBLE" },
+        { "code": "CONTENU_GENERE" },
+        { "code": "ECOUTEURS" },
+        { "code": "ENFANTS", "parametre": "img, object, embed, canvas, svg, [role~=\"img\" i]" },
+        { "code": "CHAINE_CADRES" }
+      ],
+      "justification": "lorsque l’image est le seul contenu d’un lien, son alternative est l’intitulé du lien."
+    },
+    {
+      "id": "elements_references",
+      "cible": "Éléments pourvus d'un attribut id, pour résoudre les passages référencés par aria-labelledby et repérer les identifiants introuvables, en double ou traversants.",
+      "selecteur": "[id]",
+      "pourquoi": "Sert à l'étape B (mesure resolution_aria_labelledby) : permet de reconstituer les passages aria-labelledby et vérifier l'unicité des id ainsi que l'absence de référence récursive ou traversante (à remplacer une fois l'enrichissement de NOM_ACCESSIBLE et DESCRIPTION_ACCESSIBLE codé dans la collecte).",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT"],
+      "donnees": [
+        { "code": "SELECTEUR" },
+        { "code": "ID_ELEMENT" },
+        { "code": "BALISE" },
+        { "code": "ATTRIBUTS", "parametre": "id, hidden, aria-hidden, aria-labelledby" },
+        { "code": "TEXTE" },
+        { "code": "EXPOSE_AUX_TA" },
+        { "code": "VISIBLE" },
+        { "code": "CHAINE_CADRES" }
+      ],
+      "justification": "Il s’agit d’un ou de plusieurs passages de texte identifiés par des id dont la valeur est unique dans la page"
+    },
+    {
+      "id": "cadres",
+      "cible": "Cadres (<iframe> et <frame>) de la page, avec l'état de leur document, leur visibilité, leur taille et leur origine.",
+      "selecteur": "iframe, frame",
+      "pourquoi": "Sert aux liens FRAME_CONTENT_UNAVAILABLE (seuil 16×16 px via BOITE) et CROSS_ORIGIN_CONTENT, ainsi qu'au repérage des cadres de services CAPTCHA (detection_captcha).",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT"],
+      "donnees": [
+        { "code": "SELECTEUR" },
+        { "code": "ID_ELEMENT" },
+        { "code": "BALISE" },
+        { "code": "ATTRIBUTS", "parametre": "src, srcdoc, title, name, aria-hidden, hidden" },
+        { "code": "VISIBLE" },
+        { "code": "BOITE" },
+        { "code": "EXPOSE_AUX_TA" },
+        { "code": "ORIGINE" },
+        { "code": "DOCUMENT_DU_CADRE" },
+        { "code": "CHAINE_CADRES" }
+      ],
+      "justification": "Pour chaque image porteuse d’information ayant une alternative textuelle, cette alternative est-elle pertinente (hors cas particuliers) ?"
+    },
+    {
+      "id": "modeles",
+      "cible": "Modèles HTML <template>, pour vérifier s'ils contiennent un élément graphique du critère jamais instancié.",
+      "selecteur": "template",
+      "pourquoi": "Sert à la vérification déterministe du lien du déclencheur TEMPLATE_NOT_OBSERVED.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT"],
+      "donnees": [
+        { "code": "SELECTEUR" },
+        { "code": "ID_ELEMENT" },
+        { "code": "ATTRIBUTS", "parametre": "id, class" },
+        { "code": "HTML", "parametre": "5000" }
+      ],
+      "justification": "Retrouver dans le document les images pourvues d’une alternative textuelle ;"
+    },
+    {
+      "id": "requetes_reseau",
+      "cible": "Requêtes réseau de la page et des cadres (ressources image, documents de cadres, services CAPTCHA).",
+      "source": "REQUETES_RESEAU",
+      "pourquoi": "Sert aux mesures chargement_image (échecs HTTP appariés par url), type_ressource_objet (content-type servi pour <object>/<embed> sans attribut type), detection_captcha, et aux liens CSP_ORIGIN_NOT_OBSERVED et DECLARATION_CONTREDITE.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "CHAQUE_ETAT"],
+      "donnees": [
+        { "code": "ORIGINE" },
+        { "code": "ATTRIBUTS", "parametre": "url, type, statut, content-type" }
+      ],
+      "justification": "Pour chaque image, vérifier que l’alternative textuelle est pertinente ;"
+    },
+    {
+      "id": "en_tetes_http",
+      "cible": "En-têtes HTTP du document et des cadres (Content-Security-Policy, Vary, Content-Language).",
+      "source": "EN_TETES_HTTP",
+      "pourquoi": "Sert aux liens CSP_ORIGIN_NOT_OBSERVED et VARY_USER_AGENT ainsi qu'à la langue par défaut HTTP (coherence_langue_alternative).",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE"],
+      "donnees": [
+        { "code": "ATTRIBUTS", "parametre": "Content-Security-Policy, Content-Security-Policy-Report-Only, Vary, Content-Language" }
+      ],
+      "justification": "Retrouver dans le document les images pourvues d’une alternative textuelle ;"
+    },
+    {
+      "id": "meta",
+      "cible": "Métadonnées du document et des cadres (<title>, lang/dir de <html>, <meta http-equiv=\"Content-Security-Policy\">).",
+      "source": "META",
+      "pourquoi": "Fournit le sujet global du document (<title>), la langue par défaut (coherence_langue_alternative) et les directives CSP déclarées en balise <meta> (CSP_ORIGIN_NOT_OBSERVED).",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE"],
+      "donnees": [
+        { "code": "ATTRIBUTS", "parametre": "lang, dir, http-equiv, content" },
+        { "code": "TEXTE" }
+      ],
+      "justification": "Image qui véhicule une information nécessaire à la compréhension du contenu auquel elle est associée."
+    }
+  ],
+  "rendus": [
+    {
+      "code": "NORMAL",
+      "justification": "—"
+    },
+    {
+      "code": "LECTEUR_ECRAN",
+      "justification": "Pour chaque image bitmap (balise `<canvas>`) porteuse d’information et ayant  un contenu alternatif entre `<canvas>` et `</canvas>`, ce contenu alternatif est-il correctement restitué par les technologies d’assistance ?"
+    }
+  ],
+  "etats": [
+    "COOKIES_ACCEPTES",
+    "COOKIES_REFUSES",
+    "CHAQUE_COMPTE",
+    "TAILLES_ECRAN",
+    "ETATS_INTERACTIFS"
+  ],
+  "declencheurs": [
+    {
+      "code": "AGENT_INCERTAIN",
+      "justification": "Quatre faits que seul le client peut fournir bloquent le jugement sur une image précise : rôle voulu (informative, décorative, image-test), information métier ou sens d'un sigle, fichier ou contenu d'une image non chargée, et vues non capturées d'une image animée (questions Q-1.3-03 à Q-1.3-06)."
+    },
+    {
+      "code": "INPUT_LISTENERS",
+      "justification": "Une saisie dans un champ réactif peut afficher ou modifier un élément graphique (vignette, icône de statut, carte, graphique) ou son alternative textuelle.",
+      "lien": {
+        "motif": "Le gestionnaire de saisie ou le traitement de sa réponse crée ou modifie un élément graphique du critère (<img>, [role~=\"img\"], <area>, <input type=\"image\">, <object>/<embed> de type image, <svg>, <canvas>), modifie alt, title, aria-label, aria-labelledby, role, src, srcset, data, le texte d'un passage référencé par aria-labelledby ou un contenu alternatif, dessine dans un <canvas>, ou insère du HTML brut reçu du serveur.",
+        "verification": "Analyse statique du gestionnaire et des fonctions appelées : createElement('img'|'svg'|'canvas'|'object'|'embed'|'area'|'input'), new Image(), écriture de alt/title/aria-label/aria-labelledby/role/src/srcset/data, appels getContext sur <canvas>, insertion de HTML brut (innerHTML, outerHTML, insertAdjacentHTML, DOMParser, document.write, fragment HTMX/Turbo), ou réponse JSON alimentant un gabarit contenant un élément graphique du critère."
+      }
+    },
+    {
+      "code": "SENSITIVE_CONTROLS",
+      "justification": "L'activation d'un contrôle sensible (envoi, paiement, signature, suppression) peut afficher de nouvelles images porteuses d'information (confirmation, reçu, pictogrammes, CAPTCHA).",
+      "lien": {
+        "motif": "Le gestionnaire du contrôle, son traitement de réponse ou la page cible crée, affiche ou modifie un élément graphique du critère, son alternative textuelle ou son contenu alternatif, ou insère du HTML brut reçu du serveur.",
+        "verification": "Analyse statique du gestionnaire de clic/soumission et de ses rappels (mêmes motifs que INPUT_LISTENERS) ; ou attribut action/formaction pointant vers une page non encore collectée."
+      }
+    },
+    {
+      "code": "UNEXPLORED_CONTROLS",
+      "justification": "Un contrôle non activé par l'exploration peut révéler ou modifier un composant contenant des images (visionneuse, onglet, modale, galerie, graphique).",
+      "lien": {
+        "motif": "Le gestionnaire crée, rend visible ou modifie un élément graphique du critère, sa ressource, son alternative ou son contenu alternatif, ou insère du HTML brut reçu du serveur.",
+        "verification": "Analyse statique du gestionnaire (mêmes motifs que INPUT_LISTENERS) ; ou contrôle désignant par aria-controls ou href=\"#…\" une zone masquée contenant un élément graphique du critère."
+      }
+    },
+    {
+      "code": "TIMER_PENDING",
+      "justification": "Une minuterie (> 30 s) peut afficher une bannière, une fenêtre illustrée, une icône d'alerte ou modifier une image ou son alternative.",
+      "lien": {
+        "motif": "Le rappel crée, rend visible ou modifie un élément graphique du critère, sa ressource ou son alternative, dessine dans un <canvas>, ou insère du HTML brut reçu du serveur.",
+        "verification": "Analyse statique du rappel de setTimeout/planificateur (mêmes motifs que INPUT_LISTENERS, plus appels getContext et méthodes de dessin canvas)."
+      }
+    },
+    {
+      "code": "INTERVAL_UNOBSERVED",
+      "justification": "Un carrousel, bandeau rotatif ou tableau de bord rafraîchi périodiquement peut changer d'image ou d'alternative après les cycles observés.",
+      "lien": {
+        "motif": "Le rappel périodique insère, affiche, masque ou modifie un élément graphique du critère (src, srcset, data, alt, title, aria-label, aria-labelledby, role, nœuds <svg>, dessin <canvas>) ou insère du HTML brut reçu du serveur.",
+        "verification": "Analyse statique du rappel de setInterval/requestAnimationFrame et lecture du journal de mutations des cycles déjà observés sur ces balises, attributs ou visibilités."
+      }
+    },
+    {
+      "code": "IO_NOT_INTERSECTED",
+      "justification": "Une image en chargement différé jamais entrée dans l'écran n'a pas chargé sa ressource visuelle ni parfois son alternative définitive.",
+      "lien": {
+        "motif": "Le rappel de l'IntersectionObserver insère un élément graphique du critère ou affecte src, srcset, data, alt, title, aria-label ou aria-labelledby (ex. copie de data-src vers src), dessine dans un <canvas>, ou insère du HTML brut reçu du serveur.",
+        "verification": "Analyse statique du rappel d'IntersectionObserver et inspection de l'élément observé (ou de ses descendants) à la recherche d'un élément graphique portant data-src, data-srcset ou une image de remplacement."
+      }
+    },
+    {
+      "code": "UNEXECUTED_CODE",
+      "justification": "Un code téléchargé mais jamais exécuté peut créer ou modifier des éléments graphiques du critère ou leurs alternatives.",
+      "lien": {
+        "motif": "Le fragment non exécuté crée ou modifie un élément graphique du critère, ses attributs d'alternative ou sa source, dessine dans un <canvas>, ou insère du HTML brut reçu du serveur.",
+        "verification": "Analyse statique du fragment non exécuté (couverture de code Chrome) recherchant les motifs DOM/attributs de INPUT_LISTENERS, chaînes HTML contenant <img, <svg, <canvas, <object, <embed, <area, type=\"image\", role=\"img\", appels getContext ou insertion de HTML brut."
+      }
+    },
+    {
+      "code": "UNLOADED_CHUNK_CODE",
+      "justification": "Un module chargé à la demande (import()) jamais téléchargé peut produire des images (galerie, graphique, carte, visionneuse).",
+      "lien": {
+        "motif": "Le module crée ou modifie un élément graphique du critère, son alternative ou son contenu alternatif, ou insère du HTML brut reçu du serveur.",
+        "verification": "Téléchargement du module référencé et analyse statique avec les motifs de UNEXECUTED_CODE ; si le module est inatteignable, recherche des mêmes motifs et imports graphiques autour de l'appel import()."
+      }
+    },
+    {
+      "code": "TEMPLATE_NOT_OBSERVED",
+      "justification": "Un <template> ou une balise de gestionnaire de balises jamais instanciés peuvent contenir des éléments graphiques du critère.",
+      "lien": {
+        "motif": "Le modèle ou la balise contient un élément graphique du critère (ou injecte du HTML brut du serveur), à l'exception d'un pixel de suivi de 1×1 px sans alternative ni affichage.",
+        "verification": "Analyse du HTML de l'extraction modeles (<template>) ou de la balise dans la configuration du gestionnaire de balises ; exclusion des pixels 1×1 px sans alternative."
+      }
+    },
+    {
+      "code": "CSP_ORIGIN_NOT_OBSERVED",
+      "justification": "Un domaine explicitement autorisé par la politique CSP pour des images ou des cadres mais jamais observé peut fournir des images conditionnelles.",
+      "lien": {
+        "motif": "Domaine nommé explicitement dans la directive img-src, object-src, frame-src, child-src (ou default-src en l'absence de img-src) de la CSP, jamais observé ni déclaré ; les valeurs génériques (*, https:, data:, blob:, 'self') ne créent pas de lien.",
+        "verification": "Analyse des en-têtes Content-Security-Policy (en_tetes_http) et balises <meta http-equiv=\"Content-Security-Policy\"> (meta), filtrage des directives image/cadre hors valeurs génériques, et comparaison avec requetes_reseau."
+      }
+    },
+    {
+      "code": "VARY_USER_AGENT",
+      "justification": "Un serveur variant sa réponse selon le User-Agent peut délivrer d'autres images ou d'autres alternatives selon le navigateur ou l'appareil.",
+      "lien": {
+        "motif": "La page ou un cadre contient au moins un élément graphique du critère, ou le HTML servi à un autre navigateur diffère sur un élément graphique du critère ou sur ses attributs alt, title, aria-label, aria-labelledby, src.",
+        "verification": "Présence de User-Agent dans l'en-tête Vary (en_tetes_http) et présence d'au moins un élément graphique ou écart entre les extractions graphiques des navigateurs essayés."
+      }
+    },
+    {
+      "code": "DECLARED_ELEMENT_NOT_FOUND",
+      "justification": "Un élément graphique déclaré par le client (image-test, CAPTCHA de Q-1.3-02 ou graphique/carte déclaré par ailleurs) n'a pas été retrouvé.",
+      "lien": {
+        "motif": "L'élément déclaré relève de inventaire_images_test ou est décrit comme image, graphique, carte, schéma, infographie, CAPTCHA, galerie ou bouton image.",
+        "verification": "Clé d'information de la déclaration ou catégorie graphique déclarée, sans élément correspondant dans les extractions graphiques des pages indiquées."
+      }
+    },
+    {
+      "code": "DECLARATION_CONTREDITE",
+      "justification": "Une réponse du client fermant une branche du critère 1.3 peut être contredite par un signal technique observé sur le site.",
+      "lien": {
+        "motif": "La réponse contredite porte une clé utilisée par 1.3 : inventaire_images_test, nature_image, information_image, contenu_image_animee, nature_contenu_cadre ou relation_domaine_tiers.",
+        "verification": "Recoupement de la réponse avec detection_captcha (service CAPTCHA chargé malgré [aucune]), requetes_reseau (images chargées par un cadre déclaré sans image), texte lisible dans l'image absent de la page malgré [decoration], ou code/en-têtes."
+      }
+    },
+    {
+      "code": "FRAME_CONTENT_UNAVAILABLE",
+      "justification": "Le document d'un cadre illisible assez grand pour afficher une image peut contenir des images porteuses d'information non vérifiables.",
+      "lien": {
+        "motif": "Cadre visible, exposé aux technologies d'assistance et mesurant au moins 16×16 px dont le document est impossible à charger ou lire.",
+        "verification": "DOCUMENT_DU_CADRE (blocage X-Frame-Options/CSP, erreur HTTP 4xx/5xx, échec réseau, mur de connexion), VISIBLE, EXPOSE_AUX_TA et BOITE (>= 16×16 px) de l'extraction cadres."
+      }
+    },
+    {
+      "code": "CROSS_ORIGIN_CONTENT",
+      "justification": "Convention réglementaire (cadre général du RGAA) : un élément graphique fourni par un tiers (cadre ou script tiers) peut relever de l'exemption de contenu tiers.",
+      "lien": {
+        "motif": "L'élément graphique du critère se trouve dans un cadre d'une autre origine, ou a été inséré — ou son alt, title, aria-label, aria-labelledby ou src fixé — par un script d'une autre origine. Une image écrite dans le HTML du site dont seul le fichier est hébergé sur un CDN externe ne crée pas de lien.",
+        "verification": "CHAINE_CADRES (cadre parent d'une autre origine) ou INITIATEUR (script d'une autre origine ayant créé l'élément ou modifié ses attributs d'alternative ou sa source) dans les extractions graphiques."
+      }
+    },
+    {
+      "code": "INTERACTIVE_CANVAS",
+      "justification": "Un <canvas> dont le dessin change selon les actions de l'utilisateur doit garder une alternative ou un contenu alternatif pertinent pour chaque état.",
+      "lien": {
+        "motif": "Élément <canvas> porteur d'information dont le rendu graphique change après une action utilisateur.",
+        "verification": "ECOUTEURS (click, pointer*, mouse*, touch*, wheel, keydown, input) ou tabindex sur le <canvas> ou un contrôle voisin, appels de dessin sur le contexte 2d/webgl/webgl2 (drawImage, fillText, fillRect, putImageData, drawArrays), et comparaison des captures avant et après action."
+      }
+    }
+  ],
+  "propositions": []
+}

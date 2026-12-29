@@ -1,0 +1,156 @@
+{
+  "critere": "5.6",
+  "agent": "PAGE",
+  "extraction": [
+    {
+      "id": "tableaux",
+      "cible": "Tableaux HTML et candidats déclarant le jeton ARIA table.",
+      "selecteur": "table, [role~=\"table\" i]",
+      "pourquoi": "Inventorier la grille de chaque état et contrôler sa présentation, ses propriétaires et son exposition.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [{"code":"BALISE"},{"code":"ATTRIBUTS","parametre":"*"},{"code":"ENFANTS","parametre":"*"},{"code":"ROLE"},{"code":"NOM_ACCESSIBLE"},{"code":"ETATS_ARIA"},{"code":"VISIBLE"},{"code":"EXPOSE_AUX_TA"},{"code":"CAPTURE"},{"code":"BOITE"},{"code":"CONTEXTE","parametre":"5"},{"code":"CHAINE_CADRES"},{"code":"APPARITION"}],
+      "justification": "Un tableau de données est une structure introduite par une balise <table> ou lorsqu’il est correctement restitué par les technologies d’assistance par une balise pourvue d’un attribut WAI-ARIA role=\"table\"."
+    },
+    {
+      "id": "elements",
+      "cible": "Nœuds de la grille, cibles de références, cellules visuelles, contrôles et hôtes d’interaction, racines de document comprises.",
+      "selecteur": "*",
+      "pourquoi": "Résoudre la structure et les indices par ID_ELEMENT. Relever les effets DOM, réseau et graphiques des contrôles, scripts et rappels, ainsi que leurs lacunes. Rattacher les éléments hors sous-arbre par possession ou distribution.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [{"code":"BALISE"},{"code":"ATTRIBUTS","parametre":"*"},{"code":"ROLE"},{"code":"NOM_ACCESSIBLE"},{"code":"ETATS_ARIA"},{"code":"VISIBLE"},{"code":"EXPOSE_AUX_TA"},{"code":"TEXTE"},{"code":"TEXTE_VISIBLE"},{"code":"LANGUE"},{"code":"BOITE"},{"code":"CONTENU_GENERE"},{"code":"IMAGE_DE_FOND"},{"code":"STYLES_CALCULES","parametre":"display, visibility, content-visibility, opacity, order, grid-row-start, grid-row-end, grid-column-start, grid-column-end, writing-mode, direction, font-weight, font-style, color, background-color, text-align, text-transform, border-bottom-style, border-bottom-width"},{"code":"VOISINS"},{"code":"CONTEXTE","parametre":"5"},{"code":"ECOUTEURS"},{"code":"APPARITION"},{"code":"INITIATEUR","parametre":"role, scope, headers, id, rowspan, colspan, span, aria-owns, aria-rowindex, aria-colindex, aria-rowcount, aria-colcount, aria-rowspan, aria-colspan, aria-hidden, hidden, inert, slot, class, style, src, srcdoc, data"}],
+      "justification": "Contenu d’une cellule dans un tableau de données (la première cellule d’une colonne ou d’une ligne, généralement) qui sert d’intitulé pour la totalité ou une partie des cellules de la colonne ou de la ligne."
+    },
+    {
+      "id": "cadres",
+      "cible": "Cadres et objets susceptibles d’héberger un document.",
+      "selecteur": "iframe, frame, object, embed",
+      "pourquoi": "Distinguer document embarqué et ressource, rattacher les témoins à l’adresse finale, qualifier lecture, exposition et blocage.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT"],
+      "donnees": [{"code":"BALISE"},{"code":"ATTRIBUTS","parametre":"src, srcdoc, data, type, title, loading, sandbox"},{"code":"DOCUMENT_DU_CADRE"},{"code":"CHAINE_CADRES"},{"code":"ORIGINE"},{"code":"BOITE"},{"code":"VISIBLE"},{"code":"EXPOSE_AUX_TA"},{"code":"CAPTURE"},{"code":"APPARITION"}],
+      "justification": "Retrouver dans le document les tableaux de données"
+    },
+    {
+      "id": "code_source",
+      "source": "CODE_SOURCE",
+      "cible": "HTML servi avant exécution des scripts.",
+      "pourquoi": "Comparer au rendu les tableaux et modèles servis. Signaler les troncatures. Un modèle non instancié alimente la couverture.",
+      "portees": ["CODE_SERVEUR", "DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "CHAQUE_ETAT"],
+      "donnees": [{"code":"HTML","parametre":"2000000"}],
+      "justification": "Retrouver dans le document les tableaux de données"
+    },
+    {
+      "id": "modeles",
+      "cible": "Gabarits inertes présents dans le DOM rendu, y compris ceux créés après chargement.",
+      "selecteur": "template, script[type=\"text/template\"], script[type=\"text/x-template\"], script[type=\"text/html\"]",
+      "pourquoi": "Compléter le HTML servi pour TEMPLATE_NOT_OBSERVED et rattacher le modèle à son point d’insertion.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT"],
+      "donnees": [{"code":"BALISE"},{"code":"ATTRIBUTS","parametre":"id, type"},{"code":"HTML","parametre":"30000"},{"code":"APPARITION"}],
+      "justification": "Retrouver dans le document les tableaux de données"
+    },
+    {
+      "id": "en_tetes_http",
+      "source": "EN_TETES_HTTP",
+      "cible": "En-têtes HTTP des documents.",
+      "pourquoi": "Documenter les variations serveur, origines autorisées et blocages des documents embarqués.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "CHAQUE_ETAT"],
+      "donnees": [{"code":"ATTRIBUTS","parametre":"Vary, Content-Type, Content-Security-Policy, X-Frame-Options, Location"}],
+      "justification": "Retrouver dans le document les tableaux de données"
+    },
+    {
+      "id": "requetes_reseau",
+      "source": "REQUETES_RESEAU",
+      "cible": "Requêtes des documents principal et embarqués.",
+      "pourquoi": "Corréler ressources, réponses et effets aux traces ECOUTEURS. L’insertion effective de HTML brut serveur suit la règle commune du registre.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "CHAQUE_ETAT"],
+      "donnees": [{"code":"ORIGINE"},{"code":"ATTRIBUTS","parametre":"type, statut"}],
+      "justification": "Retrouver dans le document les tableaux de données"
+    }
+  ],
+  "rendus": [
+    {"code":"NORMAL","justification":"Retrouver dans le document les tableaux de données"},
+    {"code":"LECTEUR_ECRAN","justification":"correctement restitué par les technologies d’assistance"}
+  ],
+  "etats": ["COOKIES_ACCEPTES", "COOKIES_REFUSES", "CHAQUE_COMPTE", "TAILLES_ECRAN", "ETATS_INTERACTIFS"],
+  "declencheurs": [
+    {
+      "code":"AGENT_INCERTAIN",
+      "justification":"Après les vérifications disponibles, un fait client décide de l’usage, de la fonction, de la portée, des liens, d’un état attesté ou de la base spécifique. Voir Q-5.6-01, Q-5.6-02, Q-5.6-03 et Q-5.6-06."
+    },
+    {
+      "code":"INPUT_LISTENERS",
+      "justification":"Une valeur de saisie peut changer la grille.",
+      "lien":{"motif":"La saisie peut créer, révéler, filtrer ou modifier un <table>, un candidat role=table, ou ses intitulés, cellules, positions ou relations.","verification":"Recouper saisies fictives, mutations, chemin du gestionnaire, gabarit et réseau. L’insertion de HTML brut serveur suit la règle commune. Une suggestion en texte échappé exige un gabarit pertinent."}
+    },
+    {
+      "code":"SENSITIVE_CONTROLS",
+      "justification":"Le tableau peut apparaître dans un résultat sensible non atteint.",
+      "lien":{"motif":"Le résultat du contrôle peut produire ou modifier une grille du champ ou ses relations.","verification":"Rattacher le résultat au gestionnaire, à un gabarit, à un témoin de route ou à une réponse de recette. Une navigation vers une page connue relève du relevé de cette page."}
+    },
+    {
+      "code":"UNEXPLORED_CONTROLS",
+      "justification":"Un contrôle ordinaire peut révéler une grille ou une variante.",
+      "lien":{"motif":"Le contrôle cible un tableau candidat ou peut modifier sa grille, ses intitulés ou ses relations.","verification":"Résoudre la cible aria-controls ou le fragment, ou attester le chemin du gestionnaire et son effet par le code, les mutations ou le réseau."}
+    },
+    {
+      "code":"TIMER_PENDING",
+      "justification":"Une échéance unique non atteinte peut modifier la grille.",
+      "lien":{"motif":"Le rappel différé peut révéler, insérer, remplacer ou modifier une grille du champ, sa couverture ou ses intitulés.","verification":"Rattacher rappel et gabarit au document. Avancer l’horloge si possible et comparer le résultat stabilisé."}
+    },
+    {
+      "code":"INTERVAL_UNOBSERVED",
+      "justification":"Un cycle suivant peut changer les intitulés ou leurs destinataires.",
+      "lien":{"motif":"Le traitement récurrent peut changer une grille candidate, ses cellules, ses intitulés ou leurs liens, y compris par le contenu seul.","verification":"Comparer les cycles atteints et rattacher les charges ou gabarits des cycles manquants au rappel et à la grille."}
+    },
+    {
+      "code":"IO_NOT_INTERSECTED",
+      "justification":"Une zone hors vue peut introduire une grille ou une portion virtuelle.",
+      "lien":{"motif":"La zone observée peut fournir ou compléter une grille du champ, avec un effet sur son inventaire ou ses relations.","verification":"Rapprocher cible d’intersection, rappel, gabarit et réseau. Tenter l’entrée dans la fenêtre et contrôler le DOM et les index produits."}
+    },
+    {
+      "code":"UNEXECUTED_CODE",
+      "justification":"Une plage téléchargée jamais exécutée peut produire une grille.",
+      "lien":{"motif":"Une plage non exécutée crée, révèle ou modifie une grille du champ ou ses cellules, intitulés ou relations.","verification":"Rattacher plage, opération et gabarit à cette page. Une chaîne isolée ou un composant générique inutilisé est insuffisant."}
+    },
+    {
+      "code":"UNLOADED_CHUNK_CODE",
+      "justification":"Un import à la demande peut fournir une variante de tableau.",
+      "lien":{"motif":"Le module jamais chargé, importable depuis cette page, contient ou appelle un rendu ou une mutation de grille du champ.","verification":"Résoudre l’import par route, manifeste ou source lisible et relever l’extrait pertinent. L’adresse d’import seule est insuffisante."}
+    },
+    {
+      "code":"TEMPLATE_NOT_OBSERVED",
+      "justification":"Un gabarit non instancié peut fournir un tableau ou une partie de grille.",
+      "lien":{"motif":"Le modèle contient un tableau candidat, ou une ligne, cellule ou intitulé destiné à une grille candidate.","verification":"Résoudre le contenu et la destination dans code_source, modeles ou les traces de scripts et du gestionnaire de balises. Vérifier l’absence d’instanciation."}
+    },
+    {
+      "code":"CSP_ORIGIN_NOT_OBSERVED",
+      "justification":"Une origine autorisée peut fournir une grille attestée jamais chargée.",
+      "lien":{"motif":"Un script ou document précis d’une origine autorisée et inobservée peut fournir ou modifier une grille du champ.","verification":"Rapprocher politique et réseau d’une route, d’un manifeste, d’un gabarit, de code ou d’une déclaration propre à cette grille. Une liste d’origines autorisées est insuffisante."}
+    },
+    {
+      "code":"VARY_USER_AGENT",
+      "justification":"Une variante serveur peut modifier la grille ou son balisage.",
+      "lien":{"motif":"La variation selon le navigateur ou l’appareil concerne une grille du champ ou ses intitulés, cellules ou relations.","verification":"Essayer les navigateurs et appareils disponibles, puis recouper Vary avec un écart de réponse ou de DOM, une branche de code ou un témoin lié à la grille. Vary seul est insuffisant."}
+    },
+    {
+      "code":"DECLARED_ELEMENT_NOT_FOUND",
+      "justification":"Une occurrence déclarée peut rester introuvable.",
+      "lien":{"motif":"La déclaration situe un tableau candidat, ou une ligne, cellule ou portion de cette grille.","verification":"Comparer son repère aux inventaires, routes, versions, comptes et états essayés, y compris après rejeu du scénario déclaré."}
+    },
+    {
+      "code":"DECLARATION_CONTREDITE",
+      "justification":"Le site contredit un fait décisif déclaré.",
+      "lien":{"motif":"La contradiction touche une grille, sa structure, son usage, ses intitulés, ses relations, une variante ou un scénario relié. Ajouté par le juge, elle peut aussi toucher la base de restitution, d’après « dans les différentes combinaisons prévues dans l’environnement de test ».","verification":"Comparer la réponse au signal rattaché à la même occurrence, version, portée et situation. Garder le signal et les verdicts déjà constatés."}
+    },
+    {
+      "code":"FRAME_CONTENT_UNAVAILABLE",
+      "justification":"Un document embarqué illisible peut contenir une grille signalée.",
+      "lien":{"motif":"Un document embarqué du périmètre demeure illisible et un témoin, fragment, gabarit, route documentée ou déclaration précise y situe une grille du champ.","verification":"Rattacher le signal à l’adresse et à la version du document et confirmer l’échec dans les états accessibles. La présence, les dimensions ou l’origine du cadre seules sont insuffisantes."}
+    },
+    {
+      "code":"INTERACTIVE_CANVAS",
+      "justification":"Un état graphique peut modifier une grille ou un de ses intitulés.",
+      "lien":{"motif":"Le geste peut créer ou modifier une grille du champ, ses cellules ou le contenu graphique qui sert d’intitulé à une de ses cellules.","verification":"Comparer captures, gestionnaires et effets des gestes et attester le rattachement à la grille ou cellule. Une grille uniquement dessinée sans structure candidate est hors champ."}
+    }
+  ],
+  "propositions": []
+}

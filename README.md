@@ -29,26 +29,53 @@ Maximiser l'autonomie des agents IA sur les critères RGAA exigeant une vérific
 
 ## Utilisation rapide
 
+### Sur Windows (ton PC Windows avec vrai NVDA + Firefox — base RGAA officielle)
+
+Le dépôt inclut une copie portable des 4 critères (`fabrique-lot/`) : tu peux cloner directement sur ton PC Windows sans rien recopier depuis Linux.
+
+```powershell
+# 1. Cloner le projet
+git clone git@github.com:MatthieuAFANE/test_lecteur_ecran_agent.git
+cd test_lecteur_ecran_agent
+
+# 2. Installation automatique (npm + Playwright + copie add-on NVDA dans %APPDATA%\nvda\addons\rgaaAtDriver)
+.\scripts\windows\installer-windows.ps1
+
+# 3. Redémarrer NVDA (conseil : synthétiseur "Aucune parole" dans Préférences → Parole)
+
+# 4. Lancer les tests réels NVDA + Firefox (sans appel LLM d'abord, puis avec Claude)
+.\scripts\windows\tester-nvda.ps1
+.\scripts\windows\tester-nvda.ps1 -Ia claude
+```
+
+### En mode Serveur Linux + Worker Windows distant (architecture prod)
+
+Sur la machine / VM Windows :
+```powershell
+$env:WORKER_TOKEN="mon-token-secret"
+npm run worker:windows
+# Écoute sur http://0.0.0.0:9235 (GET /sante, POST /mesurer, file FIFO 1-job-à-la-fois)
+```
+
+Sur le serveur Linux :
 ```bash
-# 1. Tests unitaires (chargement fabrique, entonnoir, garde-fous, fermeture humaine 0 token)
+NVDA_WORKER_URL="http://<ip-windows>:9235" WORKER_TOKEN="mon-token-secret" \
+  node moteur/audit-lecteur-ecran.mjs https://exemple.fr \
+  --pilote nvda-worker --base-reference rgaa-defaut --ia claude
+```
+
+### Sur Linux local (Orca FR + AT-SPI2 pour banc d'essai / environnement maîtrisé)
+
+```bash
+# 1. Tests unitaires (chargement fabrique + fallback portable + worker HTTP + garde-fous)
 npm run test:unit
 
-# 2. Collecte live Orca FR + Firefox + AT-SPI2 sans appel LLM (inspecte les prompts & traces)
+# 2. Collecte live Orca FR + Firefox + AT-SPI2 sans appel LLM
 npm run test:orca
 
 # 3. Audit complet bout-en-bout sur le banc de test avec vrais agents Claude + Orca live
-node banc-test/lancer-test.mjs --pilote orca-linux --base-reference linux-orca --ia claude
-
-# 4. Même audit avec reprise des réponses humaines (résout l'AV résiduel à 0 token via siReponse)
 node banc-test/lancer-test.mjs --pilote orca-linux --base-reference linux-orca --ia claude \
   --reponses-humain banc-test/reponses-humain-exemple.json
-
-# 5. Audit d'une URL quelconque
-node moteur/audit-lecteur-ecran.mjs https://exemple.fr \
-  --criteres 1.3,4.13,5.6,10.8 \
-  --pilote orca-linux \
-  --base-reference rgaa-defaut \
-  --ia claude
 ```
 
 ## Arborescence

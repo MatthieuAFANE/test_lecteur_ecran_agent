@@ -1,0 +1,22 @@
+{
+  "critere": "4.13",
+  "regles": [
+    {
+      "id": "R1",
+      "portee": "page",
+      "si": [
+        {"mesure":"absence_media_etablie","op":"=","valeur":true},
+        {"mesure":"declencheurs_relies_actifs","op":"vide"},
+        {"mesure":"reponses_attendues_manquantes","op":"vide"}
+      ],
+      "tag": "4.13.1-NA-AUCUN_MEDIA",
+      "preuve": "constate"
+    }
+  ],
+  "agentSi": [
+    "Tout sous-test encore sans verdict, dont 4.13.2 après R1. L’agent réutilise le constat d’inventaire transmis par R1.",
+    "Inventaire, branche, état, portée d’une réponse ou mesure décisive incomplets.",
+    "Appréciation requise du classement, du périmètre, de la décoration, de l’usage, du comportement, de la restitution, de l’alternative, de l’adjacence ou du remplacement."
+  ],
+  "verificationAleatoire": 0.05
+}

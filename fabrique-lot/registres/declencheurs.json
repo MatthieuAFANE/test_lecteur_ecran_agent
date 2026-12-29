@@ -1,0 +1,211 @@
+{
+  "description": "Liste fermée des déclencheurs : situations repérées pendant l'exploration ou le jugement qui font partir une question « par élément » vers le client. Les questions « par élément » des fichiers questions-client/<X.Y>.md ne citent que ces codes. Un nouveau code est proposé par la fabrique et ajouté ici à la main, jamais automatiquement.",
+  "origine": "Les codes marqués « moteur 2.1 » existent déjà dans audit-2-1-declarations (PREUVES.md), où ils sont appelés IND ; ici, ils donnent des tags AV.",
+  "niveaux": {
+    "exploration": "Le déclencheur porte sur un élément ou un comportement de la page, pas sur un critère. Une seule question est posée au client, une fois par élément, quel que soit le nombre de critères concernés : celle de `questions-client/exploration.md` indiquée dans `question`. Sa réponse fait rejouer l'exploration ou ferme la branche, et tous les critères reliés à cet élément jugent le résultat. Un critère n'écrit pas de question pour ce déclencheur, sauf un complément (voir questions-client/README.md).",
+    "critere": "Le déclencheur dépend du jugement propre d'un critère. Le critère écrit lui-même sa question."
+  },
+  "lien": "Un déclencheur d'exploration ne vaut pour un critère que si l'élément est relié à ce critère : le critère décrit dans son collecte.json (champ `lien` de chaque déclencheur) le motif que l'élément doit pouvoir produire (par exemple : créer un <iframe> ou modifier son attribut title) et comment la machine le vérifie (code exécuté par l'élément, réponses serveur observées, en-têtes). Sans lien, le déclencheur est ignoré pour ce critère : pas de tag AV, pas de question. Cas du HTML venu du serveur (décision du 2026-12-23) : quand le code de l'élément insère du HTML brut reçu du serveur (innerHTML, outerHTML, insertAdjacentHTML, DOMParser, document.write, échange de fragment HTML de type HTMX ou Turbo), le lien est considéré présent pour tous les critères, par prudence ; une réponse JSON dont seul du texte échappé est placé dans un gabarit déjà connu ne crée pas de lien (le gabarit, lui, est lu dans le code). Après le rejeu d'un scénario, les critères rejugent selon ce qui a réellement changé dans le DOM rendu de la page (éléments nouveaux ou modifiés), et non selon le seul HTML renvoyé par le serveur.",
+  "regroupement": "Une question d'exploration est posée une seule fois pour tout l'audit par composant (champ `regroupement` de chaque déclencheur) : le même champ, le même script ou la même règle présents sur plusieurs pages ne donnent qu'une question, qui demande au besoin « sur quelles pages ? ».",
+  "declencheurs": [
+    {
+      "code": "INPUT_LISTENERS",
+      "origine": "moteur 2.1",
+      "description": "Un champ réagit à la frappe : le résultat peut dépendre du texte saisi, dont l'espace est infini.",
+      "niveau": "exploration",
+      "question": "E-01",
+      "tagSansReponse": "AV-BRANCHE_NON_EXPLOREE",
+      "regroupement": "composant : même sélecteur et même gestionnaire de code"
+    },
+    {
+      "code": "SENSITIVE_CONTROLS",
+      "origine": "moteur 2.1",
+      "description": "Contrôle sensible jamais activé par sécurité : envoi de formulaire, paiement, suppression, déconnexion.",
+      "niveau": "exploration",
+      "question": "E-02",
+      "tagSansReponse": "AV-ETAT_INACCESSIBLE",
+      "regroupement": "composant : même contrôle et même gestionnaire de code"
+    },
+    {
+      "code": "UNEXPLORED_CONTROLS",
+      "origine": "moteur 2.1",
+      "description": "Contrôle visible que l'exploration n'a pas pu activer.",
+      "niveau": "exploration",
+      "question": "E-03",
+      "tagSansReponse": "AV-BRANCHE_NON_EXPLOREE",
+      "regroupement": "composant : même contrôle et même gestionnaire de code"
+    },
+    {
+      "code": "TIMER_PENDING",
+      "origine": "moteur 2.1",
+      "description": "Minuterie qui se déclenche après plus de 30 secondes.",
+      "niveau": "exploration",
+      "question": "E-04",
+      "tagSansReponse": "AV-BRANCHE_NON_EXPLOREE",
+      "regroupement": "script et position du code de la minuterie"
+    },
+    {
+      "code": "INTERVAL_UNOBSERVED",
+      "origine": "moteur 2.1",
+      "description": "Intervalle répété observé sur moins de 3 cycles.",
+      "niveau": "exploration",
+      "question": "E-05",
+      "tagSansReponse": "AV-BRANCHE_NON_EXPLOREE",
+      "regroupement": "script et position du code de l'intervalle"
+    },
+    {
+      "code": "IO_NOT_INTERSECTED",
+      "origine": "moteur 2.1",
+      "description": "Contenu qui n'apparaît qu'en devenant visible (IntersectionObserver) et qui ne l'est jamais devenu, par exemple dans un carrousel.",
+      "niveau": "exploration",
+      "question": "E-06",
+      "tagSansReponse": "AV-BRANCHE_NON_EXPLOREE",
+      "regroupement": "composant observé"
+    },
+    {
+      "code": "UNEXECUTED_FRAME_CODE",
+      "origine": "moteur 2.1",
+      "description": "Code capable de créer un cadre, téléchargé mais jamais exécuté.",
+      "niveau": "exploration",
+      "question": "E-07",
+      "tagSansReponse": "AV-BRANCHE_NON_EXPLOREE",
+      "remplacePar": "UNEXECUTED_CODE",
+      "alias": "Ancien nom, gardé pour la compatibilité du prototype audit-2-1-declarations : ne plus l'utiliser dans les critères.",
+      "regroupement": "empreinte du script et position du code"
+    },
+    {
+      "code": "FRAME_TEMPLATE_NOT_OBSERVED",
+      "origine": "moteur 2.1",
+      "description": "Modèle HTML de cadre dont l'adresse n'a jamais été observée (balise Tag Manager non déclenchée, par exemple).",
+      "niveau": "exploration",
+      "question": "E-09",
+      "tagSansReponse": "AV-BRANCHE_NON_EXPLOREE",
+      "remplacePar": "TEMPLATE_NOT_OBSERVED",
+      "alias": "Ancien nom, gardé pour la compatibilité du prototype audit-2-1-declarations : ne plus l'utiliser dans les critères.",
+      "regroupement": "empreinte du modèle ou de la balise"
+    },
+    {
+      "code": "TEMPLATE_NOT_OBSERVED",
+      "origine": "nouveau (2026-12-23)",
+      "description": "Modèle HTML (<template>, balise de gestionnaire de balises, gabarit) qui produit un élément lié au critère (motif décrit dans le lien du critère) et qui n'a jamais été inséré pendant l'exploration. Version générale de FRAME_TEMPLATE_NOT_OBSERVED.",
+      "niveau": "exploration",
+      "question": "E-09",
+      "tagSansReponse": "AV-BRANCHE_NON_EXPLOREE",
+      "regroupement": "empreinte du modèle ou de la balise"
+    },
+    {
+      "code": "VARY_USER_AGENT",
+      "origine": "moteur 2.1",
+      "description": "Le serveur annonce des pages différentes selon le navigateur.",
+      "niveau": "exploration",
+      "question": "E-11",
+      "tagSansReponse": "AV-BRANCHE_NON_EXPLOREE",
+      "regroupement": "site (une seule question)"
+    },
+    {
+      "code": "UNEXECUTED_CODE",
+      "origine": "nouveau",
+      "description": "Code lié au critère (motif décrit dans PROCESS.md : animation, son, minuterie…) téléchargé mais jamais exécuté. Version générale de UNEXECUTED_FRAME_CODE.",
+      "niveau": "exploration",
+      "question": "E-07",
+      "tagSansReponse": "AV-BRANCHE_NON_EXPLOREE",
+      "regroupement": "empreinte du script et position du code"
+    },
+    {
+      "code": "UNLOADED_CHUNK_CODE",
+      "origine": "nouveau",
+      "description": "Morceau de code chargé à la demande (import()) jamais téléchargé pendant l'exploration, rattaché à la page, et qui contient un motif lié au critère.",
+      "niveau": "exploration",
+      "question": "E-08",
+      "tagSansReponse": "AV-BRANCHE_NON_EXPLOREE",
+      "regroupement": "adresse du module"
+    },
+    {
+      "code": "CSP_ORIGIN_NOT_OBSERVED",
+      "origine": "nouveau",
+      "description": "Domaine autorisé par l'en-tête Content-Security-Policy (frame-src, media-src…) mais jamais observé ni déclaré.",
+      "niveau": "exploration",
+      "question": "E-10",
+      "tagSansReponse": "AV-BRANCHE_NON_EXPLOREE",
+      "regroupement": "origine et politique de sécurité"
+    },
+    {
+      "code": "FRAME_DECLARED_NOT_FOUND",
+      "origine": "nouveau",
+      "description": "Élément déclaré par le client dans le pré-formulaire (service, cadre, contenu) jamais retrouvé pendant l'exploration.",
+      "niveau": "exploration",
+      "question": "E-12",
+      "tagSansReponse": "AV-BRANCHE_NON_EXPLOREE",
+      "remplacePar": "DECLARED_ELEMENT_NOT_FOUND",
+      "alias": "Ancien nom, gardé pour la compatibilité du prototype audit-2-1-declarations : ne plus l'utiliser dans les critères.",
+      "regroupement": "élément déclaré"
+    },
+    {
+      "code": "DECLARED_ELEMENT_NOT_FOUND",
+      "origine": "nouveau (2026-12-23)",
+      "description": "Élément déclaré par le client dans le pré-formulaire (service, cadre, contenu, média…) jamais retrouvé pendant l'exploration. Version générale de FRAME_DECLARED_NOT_FOUND.",
+      "niveau": "exploration",
+      "question": "E-12",
+      "tagSansReponse": "AV-BRANCHE_NON_EXPLOREE",
+      "regroupement": "élément déclaré"
+    },
+    {
+      "code": "DECLARATION_CONTREDITE",
+      "origine": "nouveau",
+      "description": "Une réponse du client est contredite par un signal du site (code, CSP, morceau de code). La branche reste ouverte et une question plus précise part.",
+      "niveau": "exploration",
+      "question": "E-13",
+      "tagSansReponse": "AV-DECLARATION_MANQUANTE",
+      "regroupement": "réponse contredite"
+    },
+    {
+      "code": "CROSS_ORIGIN_CONTENT",
+      "origine": "nouveau",
+      "description": "Contenu d'une autre origine (cadre, script, média) qui pourrait relever de l'exemption de contenu tiers.",
+      "niveau": "exploration",
+      "question": "E-15",
+      "tagSansReponse": "AV-DECLARATION_MANQUANTE",
+      "regroupement": "domaine"
+    },
+    {
+      "code": "MEDIA_EXTERNAL",
+      "origine": "nouveau",
+      "description": "Média hébergé chez un tiers, ou trop long pour être analysé entièrement sans indication.",
+      "niveau": "critere",
+      "tagSansReponse": "AV-HORS_OUTIL"
+    },
+    {
+      "code": "INTERACTIVE_CANVAS",
+      "origine": "nouveau",
+      "description": "Contenu graphique (<canvas>, WebGL, carte) dont le rendu dépend des actions de l'utilisateur.",
+      "niveau": "exploration",
+      "question": "E-16",
+      "tagSansReponse": "AV-BRANCHE_NON_EXPLOREE",
+      "regroupement": "composant"
+    },
+    {
+      "code": "AGENT_INCERTAIN",
+      "origine": "nouveau",
+      "description": "L'agent du critère a répondu AV-INCERTAIN faute d'un fait que seul le client connaît. La question demande ce fait, jamais un verdict.",
+      "niveau": "critere",
+      "tagSansReponse": "AV-INCERTAIN"
+    },
+    {
+      "code": "FRAME_CONTENT_UNAVAILABLE",
+      "origine": "nouveau",
+      "description": "Le document d'un cadre n'a pas pu être chargé ou lu pendant l'audit (blocage X-Frame-Options ou CSP frame-ancestors, erreur HTTP 4xx ou 5xx, échec réseau, mur de connexion ou de consentement du tiers) : impossible de vérifier ce qu'il contient (cadres imbriqués, nature du contenu, adéquation du titre). Code unique ajouté le 2026-12-22, à la place des propositions FRAME_LOAD_BLOCKED (2.1) et FRAME_CONTENT_UNAVAILABLE (2.2).",
+      "niveau": "exploration",
+      "question": "E-14",
+      "tagSansReponse": "AV-ETAT_INACCESSIBLE",
+      "regroupement": "adresse du document du cadre"
+    },
+    {
+      "code": "CAPTCHA_CHALLENGE_NOT_SHOWN",
+      "description": "Niveau critere. Un composant de CAPTCHA (widget, script ou cadre d'un service connu, SDK invisible, ou CAPTCHA déclaré par le client) est présent sur la page, mais aucune épreuve en image ne s'est affichée malgré les tentatives automatiques de l'exploration (case cochée, contrôles activés). Aucun déclencheur d'exploration plus précis n'explique cette absence (SENSITIVE_CONTROLS pour une épreuve qui n'apparaît qu'à l'envoi, UNEXPLORED_CONTROLS, DECLARED_ELEMENT_NOT_FOUND, FRAME_CONTENT_UNAVAILABLE) : l'affichage dépend d'une règle serveur (score de risque, nombre d'échecs, pare-feu) ou d'une désactivation ou simulation en recette (S-14). Le critère écrit lui-même sa question : c'est le dernier recours, par élément, de la clé scenario_affichage_captcha (Q-1.4-02), quand la réponse globale manque. tagSansReponse : AV-BRANCHE_NON_EXPLOREE. Ajouté le 2026-12-23 sur proposition du critère 1.4 (revue A4). Enrichi le 2026-12-23 (revue A4 du critère 1.5), à la place du déclencheur proposé CAPTCHA_DEFI_NON_AFFICHE : le déclencheur ne part que pour un fournisseur classé comme pouvant présenter des images, ou inconnu, dans la table des fournisseurs ; un fournisseur classé sans image, sans déclaration contraire, ne le déclenche pas (le critère conclut alors directement). L'effet observé après activation (validation directe sans épreuve, refus du fournisseur, cadre resté vide) est relevé et repris dans la question. Pour le critère 1.5, la question par élément est Q-1.5-04 : elle demande aussi si l'épreuve, quand elle apparaît aux visiteurs, est une image ou un bouton-image (input type=image), et quelles alternatives non graphiques y sont activées. Les tags propres du critère 1.5 restent 1.5.1-AV-DEFI_VISUEL_NON_DECLENCHE et 1.5.2-AV-DEFI_VISUEL_NON_DECLENCHE."
+    },
+    {
+      "code": "CAPTCHA_ALTERNATIVE_BLOQUEE",
+      "description": "Niveau critere. Un contrôle d'alternative non graphique d'un CAPTCHA (bouton ou lien audio, question logique, parcours d'accessibilité) a bien été activé par l'exploration, mais son résultat n'a pas pu être vérifié pour l'une de ces raisons : le fournisseur a refusé l'outil comme robot (message de requêtes automatisées, ou statut HTTP 429 même sans message), ou le parcours d'accessibilité est externe et ne peut pas être automatisé (inscription avec cookie, code reçu par SMS ou courriel). Il se distingue d'UNEXPLORED_CONTROLS, qui vise un contrôle que l'exploration n'a pas pu activer. Il se distingue aussi d'une panne avérée pour tout utilisateur (erreur 404 ou 500, blocage CSP media-src, contrôle désactivé en permanence, source vide), qui ne déclenche rien et se juge sur la page. Il porte sur le refus du fournisseur de CAPTCHA, et non sur la protection anti-robot du site (S-10). Le critère écrit lui-même sa question : Q-1.5-05, clé fonctionnement_alternative_non_graphique_captcha. tagSansReponse : AV-ETAT_INACCESSIBLE ; le critère 1.5 pose son propre tag, 1.5.1-AV-ALTERNATIVE_NON_GRAPHIQUE_NON_VERIFIABLE ou 1.5.2-AV-ALTERNATIVE_NON_GRAPHIQUE_NON_VERIFIABLE. Remplace AGENT_INCERTAIN pour Q-1.5-05. Ajouté le 2026-12-23 sur proposition du critère 1.5 (revue A4). Ajouté le 2026-12-23 sur proposition du critère 1.5 (revue A4)."
+    }
+  ]
+}

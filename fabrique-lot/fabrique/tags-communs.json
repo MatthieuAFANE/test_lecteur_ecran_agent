@@ -1,0 +1,61 @@
+{
+  "description": "Les 7 tags AV communs, ajoutés automatiquement au catalogue de chaque critère. Leur citation \"@test\" est remplacée, à l'affichage, par la question du test concerné.",
+  "tags": [
+    {
+      "id": "AV-INCERTAIN",
+      "statut": "AV",
+      "resume": "L'agent n'est pas sûr de lui",
+      "citation": "@test",
+      "source": "@test",
+      "quand": "L'agent n'est pas sûr de son verdict sur cet élément."
+    },
+    {
+      "id": "AV-CAS_NON_PREVU",
+      "statut": "AV",
+      "resume": "Situation non prévue par le catalogue",
+      "citation": "@test",
+      "source": "@test",
+      "quand": "Aucun tag du catalogue ne décrit la situation. Le cas sert ensuite à compléter le catalogue."
+    },
+    {
+      "id": "AV-DESACCORD",
+      "statut": "AV",
+      "resume": "Le second avis ne confirme pas le verdict",
+      "citation": "@test",
+      "source": "@test",
+      "quand": "Pendant l'audit, le modèle de l'autre famille ne confirme pas un C ou un NA."
+    },
+    {
+      "id": "AV-HORS_OUTIL",
+      "statut": "AV",
+      "resume": "Mesure impossible avec les outils",
+      "citation": "@test",
+      "source": "@test",
+      "quand": "Un outil ne sait pas mesurer (fond en image, cadre d'une autre origine…)."
+    },
+    {
+      "id": "AV-BRANCHE_NON_EXPLOREE",
+      "statut": "AV",
+      "resume": "État ou code non atteint pendant l'exploration",
+      "citation": "@test",
+      "source": "@test",
+      "quand": "Un état de la page ou une partie du code n'a pas été atteint pendant l'exploration."
+    },
+    {
+      "id": "AV-ETAT_INACCESSIBLE",
+      "statut": "AV",
+      "resume": "État qui demande un compte ou une action réelle",
+      "citation": "@test",
+      "source": "@test",
+      "quand": "L'état demande un compte, une recette ou une action réelle (envoi, paiement) que l'audit ne fait pas."
+    },
+    {
+      "id": "AV-DECLARATION_MANQUANTE",
+      "statut": "AV",
+      "resume": "Réponse du client nécessaire et absente",
+      "citation": "@test",
+      "source": "@test",
+      "quand": "Une réponse du client est nécessaire pour conclure et elle est absente."
+    }
+  ]
+}

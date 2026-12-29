@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "figee": "2026-12-29T05:11:31+00:00",
+  "empreintes": {
+    "tags.json": "sha256:deca67732c1b48e1636f921214cd0b1d801def15717c53c2887e972c16b7efbc",
+    "tri.json": "sha256:8596f00c9e31b29372dd83a264ba97a5d2c74cafe316bbb89c8deb1137e40c2e",
+    "collecte.json": "sha256:73a7cf7169e716e0180612f9c5305453137a62c184860e5d0caa7de012008d1d",
+    "PROCESS.md": "sha256:5c51f3422f73c7a067e3130fe11018f2d69da44831148693a9eefbd299680d6d",
+    "SKILL.md": "sha256:2b16fbaf676306c44e4acb23b3abc60fde34c946b2bb3efee776ad07140aea68",
+    "questions.md": "sha256:dd8b8c46ec8569c08ef5c4da258a9dd7c338b052960da6ce980342516a32a6ba"
+  }
+}

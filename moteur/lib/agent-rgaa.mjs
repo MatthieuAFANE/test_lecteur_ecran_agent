@@ -163,7 +163,10 @@ export async function appelerAgentIa(prompt, ia, { journal = () => {}, timeoutMs
 
   const t0 = Date.now();
   const { code, sortie, erreurs, timeout } = await new Promise(resolve => {
-    const p = spawn(cmd[0], cmd[1], { cwd: dossier });
+    const p = spawn(cmd[0], cmd[1], {
+      cwd: dossier,
+      shell: process.platform === 'win32',
+    });
     let o = '';
     let e = '';
     let timedOut = false;

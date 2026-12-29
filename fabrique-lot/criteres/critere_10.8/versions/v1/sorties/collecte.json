@@ -1,0 +1,302 @@
+{
+  "critere": "10.8",
+  "agent": "PAGE",
+  "extraction": [
+    {
+      "id": "elements",
+      "cible": "Tous les éléments, contenus, responsables, descendants, copies, références, commandes, dialogues et régions dynamiques.",
+      "selecteur": "*",
+      "pourquoi": "M1 à M10. Relever avant et après chaque action et changement de présentation les masquages, leur effet, les fragments, les références et le focus, y compris les états natifs. Pour chaque paire commande-contenu, rapprocher les ordres et les nœuds intercalés de VOISINS, les fragments de TEXTE et les arbres. Utiliser ECOUTEURS enrichi pour la chronologie des mutations de masquage et des transitions, les événements beforematch, toggle, focusin et focusout, les appels programmatiques de focus avec initiateur, cible demandée et résultat réel, les remplacements de nœuds et les déplacements sans mutation. Distinguer site, opération native et diagnostic. Référencer sans recopie les relevés de STYLE_FOCUS, ETATS_ARIA, INITIATEUR, les captures et les restitutions. Signaler les limites et troncatures.",
+      "portees": ["DOCUMENT", "SHADOW_DOM", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [
+        {"code": "ID_ELEMENT"},
+        {"code": "SELECTEUR"},
+        {"code": "BALISE"},
+        {"code": "ATTRIBUTS", "parametre": "*"},
+        {"code": "TEXTE"},
+        {"code": "TEXTE_VISIBLE"},
+        {"code": "HTML", "parametre": 12000},
+        {"code": "VISIBLE"},
+        {"code": "BOITE"},
+        {"code": "STYLES_CALCULES", "parametre": ["display", "visibility", "font-size", "content-visibility", "opacity", "position", "inset", "left", "top", "width", "height", "max-height", "overflow", "overflow-x", "overflow-y", "clip", "clip-path", "transform", "pointer-events", "content", "transition-property", "transition-duration", "transition-delay", "animation-name", "animation-duration", "animation-delay", "animation-fill-mode"]},
+        {"code": "CONTENU_GENERE"},
+        {"code": "IMAGE_DE_FOND"},
+        {"code": "EXPOSE_AUX_TA"},
+        {"code": "ROLE"},
+        {"code": "NOM_ACCESSIBLE"},
+        {"code": "DESCRIPTION_ACCESSIBLE"},
+        {"code": "ETATS_ARIA"},
+        {"code": "FOCUSABLE"},
+        {"code": "STYLE_FOCUS"},
+        {"code": "STYLE_SURVOL"},
+        {"code": "ECOUTEURS"},
+        {"code": "APPARITION"},
+        {"code": "INITIATEUR", "parametre": ["hidden", "aria-hidden", "class", "style", "inert", "open", "popover", "tabindex", "role", "aria-expanded", "aria-controls", "aria-owns", "aria-activedescendant", "aria-labelledby", "aria-describedby", "aria-errormessage", "aria-live", "aria-modal", "id", "slot", "href", "disabled", "popovertarget", "commandfor", "for"]},
+        {"code": "CONTEXTE", "parametre": 12},
+        {"code": "VOISINS"},
+        {"code": "CHAINE_CADRES"},
+        {"code": "CAPTURE"},
+        {"code": "LANGUE"},
+        {"code": "ORIGINE"}
+      ],
+      "justification": "« Retrouver les contenus cachés (éléments pourvus de l’attribut hidden ou de l’attribut WAI-ARIA aria-hidden, ou bien d’une classe ou d’un ensemble de styles CSS susceptibles de masquer le contenu). »"
+    },
+    {
+      "id": "cadres",
+      "cible": "Cadres, objets et ressources embarquées susceptibles de constituer un document, affichés ou cachés.",
+      "selecteur": "iframe, frame, object, embed",
+      "pourquoi": "M1, M2, M4, M6, M7 et M10. Distinguer usage du cadre, effets du parent et accès au document. Appliquer DOCUMENT_DU_CADRE aux intégrations documentaires, réserver FICHIER aux images prises en charge. Examiner les cadres imbriqués.",
+      "portees": ["DOCUMENT", "SHADOW_DOM", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [
+        {"code": "ID_ELEMENT"},
+        {"code": "SELECTEUR"},
+        {"code": "BALISE"},
+        {"code": "ATTRIBUTS", "parametre": ["src", "srcdoc", "data", "type", "name", "title", "hidden", "aria-hidden", "class", "style", "tabindex", "inert", "loading", "width", "height"]},
+        {"code": "DOCUMENT_DU_CADRE"},
+        {"code": "ORIGINE"},
+        {"code": "CHAINE_CADRES"},
+        {"code": "VISIBLE"},
+        {"code": "EXPOSE_AUX_TA"},
+        {"code": "BOITE"},
+        {"code": "APPARITION"},
+        {"code": "INITIATEUR", "parametre": ["src", "srcdoc", "data", "hidden", "aria-hidden", "class", "style", "inert"]},
+        {"code": "ECOUTEURS"},
+        {"code": "CAPTURE"}
+      ],
+      "justification": "« Dans chaque page web, chaque contenu caché vérifie-t-il une de ces conditions ? »"
+    },
+    {
+      "id": "modeles",
+      "cible": "Modèles HTML, gabarits embarqués, scripts et contenu conditionné par les scripts.",
+      "selecteur": "template, script, noscript",
+      "pourquoi": "M3 et M10. Repérer masquages, commandes, références et déplacements de focus potentiels. Comparer aux instances observées. Signaler les troncatures et distinguer le code inerte du contenu présenté.",
+      "portees": ["DOCUMENT", "SHADOW_DOM", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [
+        {"code": "ID_ELEMENT"},
+        {"code": "SELECTEUR"},
+        {"code": "BALISE"},
+        {"code": "ATTRIBUTS", "parametre": "*"},
+        {"code": "HTML", "parametre": 250000},
+        {"code": "TEXTE"},
+        {"code": "ECOUTEURS"},
+        {"code": "ORIGINE"},
+        {"code": "APPARITION"}
+      ],
+      "justification": "« une classe ou d’un ensemble de styles CSS susceptibles de masquer le contenu »"
+    },
+    {
+      "id": "images",
+      "cible": "Visuels cachés ou associés à une portion cachée, copies et contenus graphiques interactifs.",
+      "selecteur": "img, input[type='image' i], svg, svg image, svg use, canvas, object, embed, [role~='img' i]",
+      "pourquoi": "J1, M1, M9 et M10. Examiner les visuels hors écran, leur chargement, les dessins et les copies. Ne récupérer comme image que les ressources de type pris en charge. Pour canvas, exploiter la détection de dessin et les captures.",
+      "portees": ["DOCUMENT", "SHADOW_DOM", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [
+        {"code": "ID_ELEMENT"},
+        {"code": "SELECTEUR"},
+        {"code": "BALISE"},
+        {"code": "ATTRIBUTS", "parametre": "*"},
+        {"code": "FICHIER"},
+        {"code": "CAPTURE"},
+        {"code": "NOM_ACCESSIBLE"},
+        {"code": "DESCRIPTION_ACCESSIBLE"},
+        {"code": "VISIBLE"},
+        {"code": "EXPOSE_AUX_TA"},
+        {"code": "ECOUTEURS"}
+      ],
+      "justification": "« Le contenu caché a vocation à être ignoré par les technologies d’assistance »"
+    },
+    {
+      "id": "feuilles_de_style",
+      "cible": "Règles de masquage et de rétablissement, pseudo-éléments, classes, conditions et transitions.",
+      "source": "FEUILLES_DE_STYLE",
+      "pourquoi": "M1 à M3 et M10. Relier les propriétés calculées aux règles et aux changements d’état, de largeur et de présentation. Examiner le contenu généré et les fonds associés.",
+      "portees": ["DOCUMENT", "SHADOW_DOM", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [
+        {"code": "STYLES_CALCULES", "parametre": ["display", "visibility", "font-size", "content-visibility", "opacity", "position", "inset", "left", "top", "width", "height", "max-height", "overflow", "overflow-x", "overflow-y", "clip", "clip-path", "transform", "pointer-events", "content", "transition-property", "transition-duration", "transition-delay", "animation-name", "animation-duration", "animation-delay", "animation-fill-mode"]},
+        {"code": "CONTENU_GENERE"},
+        {"code": "IMAGE_DE_FOND"}
+      ],
+      "justification": "« une classe ou d’un ensemble de styles CSS susceptibles de masquer le contenu »"
+    },
+    {
+      "id": "code_source",
+      "cible": "HTML servi avant exécution des scripts.",
+      "source": "CODE_SOURCE",
+      "pourquoi": "M1, M3 et M10. Comparer les documents servis au DOM généré, retrouver les modèles, masquages initiaux, commandes et remplacements. Signaler toute troncature.",
+      "portees": ["CODE_SERVEUR", "DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [
+        {"code": "HTML", "parametre": 2000000}
+      ],
+      "justification": "« c’est l’état final du contenu qui doit être considéré »"
+    },
+    {
+      "id": "en_tetes_http",
+      "cible": "En-têtes de variation, de chargement et de sécurité des documents.",
+      "source": "EN_TETES_HTTP",
+      "pourquoi": "M10. Vérifier les conditions de E-10 et E-11 et identifier les blocages de documents. Distinguer politique appliquée et politique de signalement.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [
+        {"code": "ATTRIBUTS", "parametre": ["Content-Security-Policy", "Content-Security-Policy-Report-Only", "Vary", "Content-Type", "X-Frame-Options", "Refresh"]}
+      ],
+      "justification": "« Dans chaque page web, chaque contenu caché »"
+    },
+    {
+      "id": "requetes_reseau",
+      "cible": "Documents, fragments, styles, scripts, modules et ressources chargés ou bloqués.",
+      "source": "REQUETES_RESEAU",
+      "pourquoi": "M3, M5 et M10. Rapprocher adresses, origines, statuts, initiateurs et mutations des traces ECOUTEURS. Une requête ne démontre pas la restitution.",
+      "portees": ["DOCUMENT", "SHADOW_DOM", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [
+        {"code": "ORIGINE"},
+        {"code": "ATTRIBUTS", "parametre": ["type", "statut"]}
+      ],
+      "justification": "« son affichage à l’écran reste dépendant d’une action ultérieure »"
+    }
+  ],
+  "rendus": [
+    {"code": "NORMAL", "justification": "« Retrouver les contenus cachés »"},
+    {"code": "CLAVIER", "justification": "« réalisable au clavier »"},
+    {"code": "POINTEUR", "justification": "« par tout dispositif de pointage »"},
+    {"code": "TACTILE", "justification": "« par tout dispositif de pointage »"},
+    {"code": "SURVOL_FOCUS", "justification": "« suite à une action de l’utilisateur »"},
+    {"code": "DUREE", "justification": "« Dans ce cas, c’est l’état final du contenu qui doit être considéré. »"},
+    {"code": "LECTEUR_ECRAN", "justification": "« est rendu restituable par les technologies d’assistance »"},
+    {"code": "REVELATION_NATIVE", "justification": "« Attribut HTML5 hidden »"}
+  ],
+  "etats": ["COOKIES_ACCEPTES", "COOKIES_REFUSES", "CHAQUE_COMPTE", "TAILLES_ECRAN", "ETATS_INTERACTIFS"],
+  "declencheurs": [
+    {
+      "code": "AGENT_INCERTAIN",
+      "justification": "Un fait propre à la destination, à la variante, à la fin d’une séquence, à une procédure ou au périmètre demeure décisif après les essais et les questions d’exploration applicables. « a vocation à être ignoré par les technologies d’assistance » et « son affichage à l’écran reste dépendant d’une action ultérieure »."
+    },
+    {
+      "code": "INPUT_LISTENERS",
+      "justification": "« suite à une action de l’utilisateur »",
+      "lien": {
+        "motif": "Une saisie peut créer ou remplacer un contenu relevant des cinq motifs, modifier son masque, sa commande, sa référence accessible ou le focus qui permet de le consulter.",
+        "verification": "Suivre les branches de saisie et de validation, les requêtes, les mutations, les styles et les appels de focus dans ECOUTEURS, INITIATEUR et feuilles_de_style. Retenir toute insertion de HTML brut reçu du serveur. Un texte JSON échappé dans un gabarit sans effet pertinent ne suffit pas."
+      }
+    },
+    {
+      "code": "SENSITIVE_CONTROLS",
+      "justification": "« son affichage à l’écran reste dépendant d’une action ultérieure »",
+      "lien": {
+        "motif": "L’action sensible retenue peut produire un contenu caché, une erreur, une confirmation, une étape, une vue, un dialogue ou un cadre concerné, ou modifier sa présentation, ses références ou le focus.",
+        "verification": "Résoudre aria-controls, aria-describedby et aria-errormessage. Examiner formulaire, destination, gestionnaires, modèles, appels de focus et réponses déjà observées. Vérifier les cinq motifs et retenir le HTML brut attendu du serveur. Ne pas activer l’action réelle."
+      }
+    },
+    {
+      "code": "UNEXPLORED_CONTROLS",
+      "justification": "« sur un élément précédent le contenu caché »",
+      "lien": {
+        "motif": "Une commande visible non activée, hors action sensible, désigne une portion cachée, change un motif, crée sa commande, agit sur une référence ou repositionne le focus.",
+        "verification": "Résoudre aria-controls, popovertarget, commandfor, for, href et summary. Examiner les gestionnaires, pseudo-classes, styles, essais clavier, pointage et survol. Retenir les insertions attestées de HTML brut du serveur."
+      }
+    },
+    {
+      "code": "TIMER_PENDING",
+      "justification": "« Dans ce cas, c’est l’état final du contenu qui doit être considéré. »",
+      "lien": {
+        "motif": "Une minuterie de plus de 30 secondes non échue peut masquer, rétablir, remplacer ou insérer une portion concernée, changer sa commande ou sa référence, ou y repositionner le focus.",
+        "verification": "Relier le rappel au document ou à l’élément par ECOUTEURS. Examiner les mutations de DOM, d’attributs et de styles, les règles de classe, les appels de focus et les requêtes suivies d’insertion de HTML brut. Vérifier les essais d’avancement de l’horloge."
+      }
+    },
+    {
+      "code": "INTERVAL_UNOBSERVED",
+      "justification": "« chaque contenu caché »",
+      "lien": {
+        "motif": "Un traitement répété observé sur moins de trois cycles change les portions cachées, les cinq motifs, les commandes, les références ou le focus.",
+        "verification": "Comparer les cycles, le rappel, ses mutations, ses appels de focus, les styles et les modèles successifs. Retenir le HTML brut inséré. Écarter un compteur sans effet pertinent."
+      }
+    },
+    {
+      "code": "IO_NOT_INTERSECTED",
+      "justification": "« Retrouver les contenus cachés »",
+      "lien": {
+        "motif": "L’intersection jamais obtenue peut charger ou révéler un contenu soumis à un motif, sa commande, sa référence ou une cible de focus.",
+        "verification": "Identifier la zone et ses conteneurs, lire le rappel d’IntersectionObserver, les mutations, les styles et les gabarits. Vérifier les défilements et ouvertures essayés. Retenir les insertions de HTML brut."
+      }
+    },
+    {
+      "code": "UNEXECUTED_CODE",
+      "justification": "« une classe ou d’un ensemble de styles CSS susceptibles de masquer le contenu »",
+      "lien": {
+        "motif": "Une plage téléchargée mais non exécutée crée ou modifie un motif du glossaire, un contenu concerné, une commande, une référence accessible ou le focus associé.",
+        "verification": "Croiser couverture et extraits d’ECOUTEURS avec opérations sur hidden, aria-hidden, display, visibility, font-size, classes et insertions HTML. Examiner open, inert, popover, content-visibility, show(), showModal(), showPopover() et focus() lorsque leurs cibles sont liées. Vérifier le rattachement à cette page. Retenir le HTML brut reçu du serveur."
+      }
+    },
+    {
+      "code": "UNLOADED_CHUNK_CODE",
+      "justification": "« est rendu restituable par les technologies d’assistance »",
+      "lien": {
+        "motif": "Un module conditionnel jamais téléchargé pendant le parcours est attesté comme produisant ou modifiant un contenu caché ou sa voie de restitution.",
+        "verification": "Comparer import résolu, route, manifeste et extraits lisibles aux éléments, styles, commandes, références, opérations de focus et insertions de HTML brut. Une adresse d’import seule ne suffit pas."
+      }
+    },
+    {
+      "code": "TEMPLATE_NOT_OBSERVED",
+      "justification": "« éléments pourvus de l’attribut hidden ou de l’attribut WAI-ARIA aria-hidden »",
+      "lien": {
+        "motif": "Un modèle ou une balise jamais instancié contient un motif, une classe associée, une commande, une référence ou une cible de repositionnement liée.",
+        "verification": "Analyser modeles, les gabarits de script et les balises conditionnelles avec feuilles_de_style. Rapprocher identifiants, classes et gestionnaires des cinq motifs et comparer les empreintes des modèles aux instances observées."
+      }
+    },
+    {
+      "code": "CSP_ORIGIN_NOT_OBSERVED",
+      "justification": "« Dans chaque page web, chaque contenu caché »",
+      "lien": {
+        "motif": "Une origine autorisée par la politique applicable, jamais chargée ni déclarée, peut fournir pour cette page un document, un fragment HTML brut, un style ou un script lié au masquage ou à la restitution.",
+        "verification": "Croiser directives CSP, requêtes, références de cadres, chargeurs, gabarits, gestionnaires, feuilles conditionnelles et déclarations. Exiger un rattachement précis du domaine. Une autorisation générique ou réservée à des images ordinaires ne suffit pas."
+      }
+    },
+    {
+      "code": "VARY_USER_AGENT",
+      "justification": "« une classe ou d’un ensemble de styles CSS susceptibles de masquer le contenu »",
+      "lien": {
+        "motif": "Une variation serveur selon le navigateur ou l’appareil peut changer les contenus masqués, les commandes, les références ou les voies de restitution.",
+        "verification": "Relever Vary: User-Agent. Comparer les réponses à la même adresse dans les navigateurs et appareils essayés, leurs styles, scripts et gabarits. Vérifier les branches conditionnelles et le HTML brut. Écarter une variation de cache ou une variation de largeur déjà couverte sans autre effet."
+      }
+    },
+    {
+      "code": "DECLARED_ELEMENT_NOT_FOUND",
+      "justification": "« Retrouver les contenus cachés »",
+      "lien": {
+        "motif": "Un contenu caché, une présentation, une commande ou une procédure de focus précisément déclarés restent introuvables.",
+        "verification": "Comparer la déclaration aux occurrences et traces après les scénarios disponibles, avec pages, versions, rôles, consentements, tailles et actions associés. Vérifier l’absence du contenu ou de la présentation annoncée."
+      }
+    },
+    {
+      "code": "DECLARATION_CONTREDITE",
+      "justification": "« Pour chaque contenu caché, vérifier que »",
+      "lien": {
+        "motif": "Un signal du site contredit une déclaration précise sur la destination, une copie, l’état final, le mécanisme de restitution ou le périmètre d’un contenu.",
+        "verification": "Vérifier l’identité du composant et de la version. Recouper textes, fonctions, références, copies, effets, focus, styles, modèles, origines et réponses serveur. Distinguer absence de preuve et contradiction positive. Une seule relance par réponse contredite."
+      }
+    },
+    {
+      "code": "FRAME_CONTENT_UNAVAILABLE",
+      "justification": "« Dans chaque page web, chaque contenu caché »",
+      "lien": {
+        "motif": "Un document intégré illisible peut contenir ou commander des portions cachées, ou le cadre masqué présente lui-même une destination indéterminée.",
+        "verification": "Examiner DOCUMENT_DU_CADRE, chaîne des cadres, causes de blocage, URL, type, contexte, dimensions, visibilité, exposition, événements et échanges. Retenir les interfaces et documents HTML inconnus, même masqués. Écarter seulement l’usage exclusivement technique établi sans autre effet."
+      }
+    },
+    {
+      "code": "CROSS_ORIGIN_CONTENT",
+      "justification": "Le périmètre général doit prévoir une exclusion applicable. « Tous les contenus utilisant une ou plusieurs de ces propriétés et attributs sont applicables pour le critère 10.8. »",
+      "lien": {
+        "motif": "Une autre origine produit, héberge ou contrôle une occurrence cachée ou sa voie de restitution, et sa relation avec l’organisme peut effectivement modifier le périmètre selon le dossier.",
+        "verification": "Croiser ORIGINE, CHAINE_CADRES, INITIATEUR, scripts, ressources et déclarations déjà reçues. Exiger le rattachement à l’occurrence et une règle générale applicable. Vérifier si les faits propres au contenu sont déjà établis."
+      }
+    },
+    {
+      "code": "INTERACTIVE_CANVAS",
+      "justification": "« suite à une action de l’utilisateur »",
+      "lien": {
+        "motif": "Une interaction graphique non atteinte peut créer ou modifier une zone cachée, son contenu associé, sa commande, sa référence accessible ou son focus.",
+        "verification": "Rattacher les gestionnaires du graphique, de la carte ou du canevas aux mutations, styles, références, appels de focus et réponses HTML brutes. Un changement de pixels seul ne suffit pas."
+      }
+    }
+  ],
+  "propositions": []
+}

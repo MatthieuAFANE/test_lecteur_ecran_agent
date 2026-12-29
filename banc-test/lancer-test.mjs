@@ -11,9 +11,11 @@ const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const opt = (n, d = null) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
 
-const pilote = opt('--pilote', 'nvda-replay');
+const pilote = opt('--pilote', 'auto');
 const baseReference = opt('--base-reference', pilote === 'orca-linux' ? 'linux-orca' : 'rgaa-defaut');
 const ia = opt('--ia', 'claude');
+const workerUrl = opt('--worker-url', process.env.NVDA_WORKER_URL || null);
+const workerToken = opt('--worker-token', process.env.WORKER_TOKEN || '');
 const reponsesHumainPath = opt('--reponses-humain');
 const sortieDir = opt('--sortie', path.join(RACINE, 'resultats', `banc-${pilote}-${ia}`));
 
@@ -41,6 +43,8 @@ try {
     pilote,
     baseReference,
     ia,
+    workerUrl,
+    workerToken,
     reponsesHumainPath,
     sortieDir,
   });

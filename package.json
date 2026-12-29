@@ -9,8 +9,11 @@
   },
   "scripts": {
     "test:unit": "node --test tests/*.test.mjs",
-    "test:orca": "node banc-test/lancer-test.mjs --pilote orca-linux --ia aucune",
-    "test:e2e": "node banc-test/lancer-test.mjs --pilote orca-linux --ia claude",
+    "test:orca": "node banc-test/lancer-test.mjs --pilote orca-linux --base-reference linux-orca --ia aucune",
+    "test:e2e": "node banc-test/lancer-test.mjs --pilote auto --ia claude",
+    "test:windows": "node banc-test/lancer-test.mjs --pilote nvda-windows --base-reference rgaa-defaut --ia aucune",
+    "test:windows:ia": "node banc-test/lancer-test.mjs --pilote nvda-windows --base-reference rgaa-defaut --ia claude",
+    "worker:windows": "node worker-windows/serveur-worker.mjs",
     "audit": "node moteur/audit-lecteur-ecran.mjs"
   },
   "dependencies": {

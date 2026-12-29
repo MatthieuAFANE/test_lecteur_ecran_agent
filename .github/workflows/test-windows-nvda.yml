@@ -1,0 +1,43 @@
+name: Test Windows NVDA & Worker
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  windows-validation:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Installer les dépendances & Playwright (Chromium + Firefox)
+        run: |
+          npm install
+          npx playwright install chromium firefox
+
+      - name: Exécuter les tests unitaires (fabrique-lot portable + worker HTTP + garde-fous)
+        run: npm run test:unit
+
+      - name: Installer l'add-on NVDA dans le profil utilisateur Windows
+        shell: pwsh
+        run: |
+          $dst = Join-Path $env:APPDATA "nvda\addons\rgaaAtDriver"
+          New-Item -ItemType Directory -Force -Path (Split-Path $dst) | Out-Null
+          Copy-Item -Recurse -Force "pilotes\nvda-addon" $dst
+          Test-Path (Join-Path $dst "globalPlugins\rgaaAtDriver.py")
+
+      - name: Vérifier le banc de test Étage 1 + escalade Étage 3 sous Windows (sans NVDA GUI en runner headless)
+        run: node banc-test/lancer-test.mjs --pilote nvda-windows --base-reference rgaa-defaut --ia aucune --sortie resultats/ci-windows
+
+      - name: Archiver le rapport et les fiches humaines générées
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-ci-windows
+          path: resultats/ci-windows

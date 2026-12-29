@@ -1,0 +1,174 @@
+{
+  "description": "Liste fermée des rendus, manipulations et états que la collecte d'audit sait produire. Un critère ne déclare dans collecte.json que des codes de cette liste. Un nouveau code est proposé par la fabrique et ajouté ici à la main, jamais automatiquement.",
+  "source": "Méthodologie officielle RGAA 4.1.2 (methodologies.json de la DINUM). Les critères listés sont ceux dont la méthodologie nomme explicitement la condition ; un critère peut en demander d'autres s'il le justifie par une citation.",
+  "rendus": [
+    {
+      "code": "NORMAL",
+      "description": "Page affichée normalement, sur ordinateur, après exécution des scripts : DOM rendu, arbre d'accessibilité, capture de la page entière.",
+      "criteres": "presque tous"
+    },
+    {
+      "code": "SANS_CSS",
+      "description": "Page avec toutes les feuilles de style désactivées.",
+      "passage": "Désactiver les styles (CSS) du document",
+      "criteres": [
+        "10.1",
+        "10.2",
+        "10.3"
+      ]
+    },
+    {
+      "code": "ZOOM_TEXTE_200",
+      "description": "Zoom du texte seul du navigateur réglé à 200 %.",
+      "passage": "Le zoom texte du navigateur est réglé à 200 %",
+      "criteres": [
+        "10.4",
+        "10.13"
+      ]
+    },
+    {
+      "code": "ZOOM_PAGE_200",
+      "description": "Zoom de toute la page (zoom graphique) réglé à 200 %.",
+      "passage": "Le zoom graphique du navigateur est réglé à 200 %",
+      "criteres": [
+        "10.4",
+        "10.13"
+      ]
+    },
+    {
+      "code": "LARGEUR_320",
+      "description": "Fenêtre réduite à 320 px de large, pour un contenu qui défile verticalement.",
+      "passage": "Réduire la fenêtre d’affichage à une largeur de 320 px",
+      "criteres": [
+        "10.11"
+      ]
+    },
+    {
+      "code": "HAUTEUR_256",
+      "description": "Fenêtre réduite à 256 px de haut, pour un contenu conçu pour défiler horizontalement.",
+      "passage": "Réduire la fenêtre d’affichage à une hauteur de 256 px",
+      "criteres": [
+        "10.11"
+      ]
+    },
+    {
+      "code": "ESPACEMENT",
+      "description": "Styles injectés : line-height 1.5 sur tout, margin-bottom 2em sur les <p>, letter-spacing 0.12em et word-spacing 0.16em sur tout.",
+      "passage": "Modifier les styles du document",
+      "criteres": [
+        "10.12"
+      ]
+    },
+    {
+      "code": "PORTRAIT",
+      "description": "Appareil mobile émulé en orientation portrait.",
+      "passage": "Consulter le document dans un mode d’orientation portrait puis dans un mode d’orientation paysage",
+      "criteres": [
+        "13.9"
+      ]
+    },
+    {
+      "code": "PAYSAGE",
+      "description": "Appareil mobile émulé en orientation paysage.",
+      "passage": "Consulter le document dans un mode d’orientation portrait puis dans un mode d’orientation paysage",
+      "criteres": [
+        "13.9"
+      ]
+    },
+    {
+      "code": "CLAVIER",
+      "description": "Parcours complet au clavier (Tab, Maj+Tab, Entrée, Espace, flèches, Échap) avec, à chaque pas : élément qui a le focus, capture du focus, contenu apparu ou disparu.",
+      "criteres": [
+        "4.11",
+        "4.12",
+        "7.3",
+        "10.7",
+        "10.13",
+        "10.14",
+        "12.6",
+        "12.7",
+        "12.8",
+        "12.9",
+        "12.10",
+        "12.11",
+        "13.10"
+      ]
+    },
+    {
+      "code": "SURVOL_FOCUS",
+      "description": "Survol réel de la souris et prise de focus sur chaque élément qui y réagit, avec capture de l'état obtenu (couleurs, contenus additionnels).",
+      "criteres": [
+        "3.3",
+        "10.13",
+        "10.14"
+      ]
+    },
+    {
+      "code": "POINTEUR",
+      "description": "Actions au pointeur : clic, appui maintenu, relâchement hors de la cible, glisser.",
+      "criteres": [
+        "4.11",
+        "4.12",
+        "7.3",
+        "13.11"
+      ]
+    },
+    {
+      "code": "TACTILE",
+      "description": "Appareil tactile émulé : gestes simples et gestes complexes (pincer, balayer à plusieurs doigts), mouvement de l'appareil simulé.",
+      "criteres": [
+        "13.10",
+        "13.11",
+        "13.12"
+      ]
+    },
+    {
+      "code": "DUREE",
+      "description": "Enregistrement de la page dans la durée (vidéo et journal des changements), avec horloge avancée si besoin : sons automatiques, limites de temps, clignotements, contenus en mouvement. Enrichi le 2026-12-24 (revue A4 du critère 4.1), à la place du rendu proposé LECTURE_MEDIA : pour chaque média temporel repéré, et dans chaque état autorisé de collecte.json, la collecte lance elle-même la lecture (commande du lecteur ou API du média), puis la rejoue pour chaque piste ou version proposée (piste de description, version audiodécrite, version audio seulement, langue) en activant le choix de piste ou de version. La lecture se fait en temps réel ou à vitesse contrôlée, l'horloge avancée ne remplaçant pas le décodage. Les passages réellement franchis (intervalles lus, sauts, reprises après pause ou erreur) sont journalisés, et une lecture refusée (lecture automatique bloquée, contrôle introuvable, erreur) est relevée avec sa cause. Les données relevées pendant ces lectures sont celles de MEDIA. Utile aussi aux critères 4.1, 4.2 et 4.3.",
+      "criteres": [
+        "4.10",
+        "13.1",
+        "13.7",
+        "13.8"
+      ]
+    },
+    {
+      "code": "LECTEUR_ECRAN",
+      "description": "Restitution réelle par un lecteur d'écran de la base de référence (NVDA, JAWS, VoiceOver). Pas encore disponible dans la collecte : un critère qui le demande obtient AV-HORS_OUTIL tant que ce rendu n'existe pas.",
+      "passage": "correctement restitué par les technologies d’assistance",
+      "criteres": [
+        "1.3",
+        "1.6",
+        "4.13",
+        "7.1",
+        "10.8"
+      ]
+    },
+    {
+      "code": "REPLI_MEDIA_NON_TEMPOREL",
+      "description": "Page rejouée dans les conditions natives où le navigateur offre le repli d'un média non temporel, quand ces conditions sont absentes des autres rendus : plug-in absent ou désactivé (le navigateur de collecte n'en charge aucun : le repli de <object>, <embed> ou <applet> est alors déjà rendu en NORMAL, et ce rendu journalise ce constat), JavaScript désactivé (contenus <noscript>, replis servis par le serveur), contexte <canvas> 2D ou WebGL refusé, type de ressource non pris en charge, ressource du support bloquée par le navigateur. Pour chaque rejeu sont journalisés le navigateur et sa version, le support indisponible, la condition exacte appliquée et le résultat (repli affiché, rien d'affiché, erreur). La collecte distingue un repli natif (le navigateur active lui-même le contenu de remplacement), un blocage propre au test (ressource refusée à l'outil) et une simulation par modification du DOM, qui est signalée comme telle et ne vaut pas constat d'une offre native. Utile aux critères 4.8 et 4.9. Ajouté le 2026-12-25 sur proposition du critère 4.9 (revue A4)."
+    }
+  ],
+  "etats": [
+    {
+      "code": "COOKIES_ACCEPTES",
+      "description": "Après acceptation de tous les cookies dans la bannière de consentement."
+    },
+    {
+      "code": "COOKIES_REFUSES",
+      "description": "Après refus de tous les cookies dans la bannière de consentement."
+    },
+    {
+      "code": "CHAQUE_COMPTE",
+      "description": "Une fois par compte de test fourni par le client (un par rôle)."
+    },
+    {
+      "code": "TAILLES_ECRAN",
+      "description": "Rechargements à 320, 768 et 1024 px de large, plus mobile et tablette émulés, quand le contenu dépend de la largeur."
+    },
+    {
+      "code": "ETATS_INTERACTIFS",
+      "description": "Chaque état obtenu en activant les contrôles de la page (onglets, menus, modales, accordéons), jusqu'à 3 niveaux de profondeur. Les contrôles situés dans les Shadow DOM et dans les cadres, de même origine ou d'une autre origine (cadres hors processus pilotés par Playwright et le protocole Chrome), sont aussi activés, y compris la case ou le contrôle d'un widget de CAPTCHA. Après chaque activation, la collecte attend l'apparition différée du contenu produit (par exemple un défi de CAPTCHA chargé dans un cadre) avant de relever l'état. Les contrôles d'un même composant (par exemple chaque contrôle d'alternative d'un CAPTCHA : audio, question logique, accessibilité, nouveau défi) sont activés l'un après l'autre, et chaque activation donne son propre état. Dans cet état, les extractions en portée CHAQUE_ETAT relèvent l'élément audio, les requêtes réseau (statut, content-type), la restitution sonore (MEDIA), le texte apparu et le message éventuel du fournisseur (refus des requêtes automatisées). Enrichi le 2026-12-23 (revue A4 du critère 1.5), à la place de l'état proposé DEFI_CAPTCHA."
+    }
+  ]
+}

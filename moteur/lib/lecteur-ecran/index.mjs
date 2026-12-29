@@ -1,18 +1,31 @@
-// Façade unifiée des pilotes LECTEUR_ECRAN (Étage 2).
+// Façade unifiée des pilotes LECTEUR_ECRAN (Étage 2) — compatible Linux & Windows.
 import { executerPiloteOrcaLinux } from './pilote-orca-linux.mjs';
 import { executerPiloteNvdaAtDriver, executerPiloteNvdaReplay } from './pilote-nvda-at-driver.mjs';
+import { executerPiloteNvdaWindows } from './pilote-nvda-windows.mjs';
+import { executerPiloteNvdaWorker } from './pilote-nvda-worker.mjs';
+
+export function resoudrePiloteAuto(pilote) {
+  if (pilote && pilote !== 'auto') return pilote;
+  if (process.platform === 'win32') return 'nvda-windows';
+  if (process.env.NVDA_WORKER_URL) return 'nvda-worker';
+  return 'orca-linux';
+}
 
 export async function executerCollecteLecteurEcran({
-  pilote = 'orca-linux',
+  pilote = 'auto',
   url,
   parcours,
   baseReference = 'rgaa-defaut',
   fichierReplay = null,
   nvdaHost,
   nvdaPort,
+  workerUrl,
+  workerToken,
   journal = () => {},
 }) {
-  if (pilote === 'aucun') {
+  const effectif = resoudrePiloteAuto(pilote);
+
+  if (effectif === 'aucun') {
     const parElement = {};
     for (const item of parcours) {
       parElement[item.element] = {
@@ -31,14 +44,20 @@ export async function executerCollecteLecteurEcran({
     };
   }
 
-  if (pilote === 'orca-linux') {
+  if (effectif === 'nvda-windows') {
+    return executerPiloteNvdaWindows({ url, parcours, host: nvdaHost, port: nvdaPort, baseReference, journal });
+  }
+  if (effectif === 'nvda-worker') {
+    return executerPiloteNvdaWorker({ url, parcours, workerUrl, workerToken, baseReference, journal });
+  }
+  if (effectif === 'orca-linux') {
     return executerPiloteOrcaLinux({ url, parcours, baseReference, journal });
   }
-  if (pilote === 'nvda-at-driver') {
+  if (effectif === 'nvda-at-driver') {
     return executerPiloteNvdaAtDriver({ url, parcours, host: nvdaHost, port: nvdaPort, baseReference, journal });
   }
-  if (pilote === 'nvda-replay') {
+  if (effectif === 'nvda-replay') {
     return executerPiloteNvdaReplay({ url, parcours, fichierReplay, baseReference, journal });
   }
-  throw new Error(`Pilote lecteur d'écran inconnu : ${pilote} (attendu : orca-linux | nvda-at-driver | nvda-replay | aucun)`);
+  throw new Error(`Pilote lecteur d'écran inconnu : ${effectif} (attendu : auto | nvda-windows | nvda-worker | orca-linux | nvda-at-driver | nvda-replay | aucun)`);
 }

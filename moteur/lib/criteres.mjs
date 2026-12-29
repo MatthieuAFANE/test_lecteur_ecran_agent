@@ -1,21 +1,41 @@
 // Charge les fichiers produits par la fabrique (rgaa-fabrique-test / rgaa-fabrique-theme-*) sans jamais les modifier.
+// Si ces chemins locaux n'existent pas (ex. sur un autre PC Windows ou en CI), bascule automatiquement sur ./fabrique-lot/.
 import { readFile, access } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const lireJson = async p => JSON.parse(await readFile(p, 'utf8'));
 const existe = async p => access(p).then(() => true, () => false);
 
-export async function chargerConfig(racine) {
-  return lireJson(path.join(racine, 'config.json'));
+export async function chargerConfig(racine = RACINE) {
+  const cfg = await lireJson(path.join(racine, 'config.json'));
+  cfg._racine = racine;
+  return cfg;
 }
 
-export function depotDuCritere(config, critere, fabriqueOverride = null) {
-  if (fabriqueOverride) return fabriqueOverride;
-  return config.fabriques.parCritere?.[critere] || config.fabriques.defaut;
+export async function resoudreDepot(config, critere = null, fabriqueOverride = null) {
+  const racine = config._racine || RACINE;
+  const fallback = path.resolve(racine, config.fabriques.fallbackPortable || './fabrique-lot');
+  const candidats = [
+    fabriqueOverride,
+    process.env.RGAA_FABRIQUE_DIR || null,
+    critere ? config.fabriques.parCritere?.[critere] : null,
+    config.fabriques.defaut,
+    fallback,
+  ].filter(Boolean);
+
+  for (const dep of candidats) {
+    const cible = critere
+      ? path.join(dep, 'criteres', `critere_${critere}`, 'version.json')
+      : path.join(dep, 'registres', 'donnees.json');
+    if (await existe(cible)) return dep;
+  }
+  throw new Error(`Impossible de trouver la fabrique${critere ? ` pour le critère ${critere}` : ''} (candidats : ${candidats.join(', ')})`);
 }
 
 export async function chargerCritere(config, critere, { fabriqueOverride = null } = {}) {
-  const depot = depotDuCritere(config, critere, fabriqueOverride);
+  const depot = await resoudreDepot(config, critere, fabriqueOverride);
   const dc = path.join(depot, 'criteres', `critere_${critere}`);
   const version = (await lireJson(path.join(dc, 'version.json'))).version;
   const so = path.join(dc, 'versions', version, 'sorties');
@@ -46,7 +66,7 @@ export async function chargerCritere(config, critere, { fabriqueOverride = null 
 }
 
 export async function chargerRegistres(config, { fabriqueOverride = null } = {}) {
-  const depot = fabriqueOverride || config.fabriques.defaut;
+  const depot = await resoudreDepot(config, null, fabriqueOverride);
   const r = {};
   for (const n of ['donnees', 'rendus', 'declencheurs', 'informations']) {
     r[n] = await lireJson(path.join(depot, 'registres', `${n}.json`));

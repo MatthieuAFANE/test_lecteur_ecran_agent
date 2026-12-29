@@ -1,0 +1,128 @@
+{
+  "critere": "4.13",
+  "agent": "PAGE",
+  "extraction": [
+    {
+      "id": "medias",
+      "cible": "Supports, pistes, paramètres, replis et hôtes graphiques candidats.",
+      "selecteur": "audio, video, source, track, object, embed, applet, param, svg, canvas, bgsound, img, [role~='application'], [role~='img']",
+      "pourquoi": "Identifier la ressource, la technologie et son usage. Corréler le support joué, l’interface et la configuration effective.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [{"code":"BALISE"},{"code":"ATTRIBUTS","parametre":"*"},{"code":"HTML","parametre":16000},{"code":"ENFANTS","parametre":"source, track, param, a, button, title, desc, text, foreignObject, animate, animateTransform, animateMotion, set"},{"code":"TEXTE_VISIBLE"},{"code":"MEDIA"},{"code":"FICHIER"},{"code":"ROLE"},{"code":"NOM_ACCESSIBLE"},{"code":"EXPOSE_AUX_TA"},{"code":"VISIBLE"},{"code":"BOITE"},{"code":"CAPTURE"},{"code":"CONTEXTE","parametre":8},{"code":"VOISINS"},{"code":"ORIGINE"},{"code":"CHAINE_CADRES"},{"code":"APPARITION"},{"code":"ECOUTEURS"},{"code":"INITIATEUR","parametre":"src, type, data, classid, codebase, movie, wmode, name, value, controls, hidden, inert, role, aria-hidden"},{"code":"ETATS_ARIA"}],
+      "justification": "Retrouver dans le document les médias temporels et non temporels"
+    },
+    {
+      "id": "controles",
+      "cible": "Commandes natives, scriptées et distantes, y compris celles d’accès ou de remplacement.",
+      "selecteur": "a, area, button, input, select, textarea, summary, option, meter, progress, output, [download], [role], [tabindex], [contenteditable], [onclick], [oninput], [onchange], [onkeydown], [aria-controls], [aria-owns]",
+      "pourquoi": "Relier commandes, média, fonctions, propriétés d’API et destinations. Utiliser aussi les traces de document pour les commandes déléguées sans marqueur.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [{"code":"BALISE"},{"code":"ATTRIBUTS","parametre":"*"},{"code":"TEXTE_VISIBLE"},{"code":"NOM_ACCESSIBLE"},{"code":"DESCRIPTION_ACCESSIBLE"},{"code":"ROLE"},{"code":"ETATS_ARIA"},{"code":"EXPOSE_AUX_TA"},{"code":"VISIBLE"},{"code":"BOITE"},{"code":"FOCUSABLE"},{"code":"CAPTURE"},{"code":"CONTEXTE","parametre":8},{"code":"VOISINS"},{"code":"CHAINE_CADRES"},{"code":"DOCUMENT_DU_CADRE"},{"code":"ECOUTEURS"},{"code":"APPARITION"},{"code":"MEDIA"}],
+      "justification": "Le nom, le rôle, la valeur, le paramétrage et les changements d’états des composants d’interfaces sont accessibles aux technologies d’assistance via une API d’accessibilité"
+    },
+    {
+      "id": "zones_mises_a_jour",
+      "cible": "Zones de statut, valeurs et résultats modifiés, y compris sans ARIA.",
+      "selecteur": "*",
+      "pourquoi": "Filtrer par différences corrélées aux actions et aux transitions spontanées. Conserver la zone, les références utiles et les résultats avant/après.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [{"code":"ATTRIBUTS","parametre":"id, role, aria-live, aria-atomic, aria-relevant, aria-busy, aria-hidden, hidden, inert, value"},{"code":"TEXTE"},{"code":"TEXTE_VISIBLE"},{"code":"ROLE"},{"code":"ETATS_ARIA"},{"code":"EXPOSE_AUX_TA"},{"code":"VISIBLE"},{"code":"APPARITION"},{"code":"CAPTURE"},{"code":"NOM_ACCESSIBLE"},{"code":"ECOUTEURS"}],
+      "justification": "les zones mises à jour dynamiquement dans un lecteur vidéo sont correctement restituées"
+    },
+    {
+      "id": "alternatives",
+      "cible": "Blocs, replis, commandes et cibles plausibles, voisins ou distants.",
+      "selecteur": "*",
+      "pourquoi": "Filtrer par voisinage, références, parcours, apparition ou substitution et indices de rattachement dans toute la page. Suivre la cible exacte et relever le parcours et l’ordre avant/après.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [{"code":"ATTRIBUTS","parametre":"*"},{"code":"HTML","parametre":16000},{"code":"TEXTE_VISIBLE"},{"code":"VISIBLE"},{"code":"EXPOSE_AUX_TA"},{"code":"ROLE"},{"code":"BOITE"},{"code":"CAPTURE"},{"code":"VOISINS"},{"code":"CONTEXTE","parametre":8},{"code":"CHAINE_CADRES"},{"code":"APPARITION"},{"code":"CONTENU_GENERE"},{"code":"DOCUMENT_DU_CADRE"},{"code":"RESULTATS_AUDIT_CIBLE"},{"code":"ECOUTEURS"},{"code":"ETATS_ARIA"},{"code":"NOM_ACCESSIBLE"}],
+      "justification": "Une alternative compatible avec une API d’accessibilité permet d’accéder aux mêmes fonctionnalités."
+    },
+    {
+      "id": "documents",
+      "cible": "Racines, modèles et scripts pour les médias et actions hors des sélecteurs usuels.",
+      "selecteur": "html, template, script, noscript",
+      "pourquoi": "Retrouver les sons et contrôles sans marqueur DOM, les scripts délégués, imports et contenus conditionnels. Relever les limites de couverture.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [{"code":"ATTRIBUTS","parametre":"src, type, id"},{"code":"HTML","parametre":32000},{"code":"ECOUTEURS"},{"code":"MEDIA"},{"code":"ORIGINE"},{"code":"LANGUE"},{"code":"CHAINE_CADRES"}],
+      "justification": "Retrouver dans le document les médias temporels et non temporels"
+    },
+    {
+      "id": "cadres",
+      "cible": "Cadres susceptibles d’héberger un média, son interface ou son alternative.",
+      "selecteur": "iframe, frame",
+      "pourquoi": "Relier l’hôte au document interne, aux blocages et au voisinage externe.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [{"code":"ATTRIBUTS","parametre":"src, srcdoc, sandbox, allow, allowfullscreen, loading, title, tabindex, hidden, inert, role, aria-hidden"},{"code":"DOCUMENT_DU_CADRE"},{"code":"ORIGINE"},{"code":"CHAINE_CADRES"},{"code":"EXPOSE_AUX_TA"},{"code":"VISIBLE"},{"code":"BOITE"},{"code":"CAPTURE"},{"code":"VOISINS"},{"code":"APPARITION"},{"code":"INITIATEUR","parametre":"src, srcdoc, hidden, aria-hidden"}],
+      "justification": "Retrouver dans le document les médias temporels et non temporels"
+    },
+    {
+      "id": "documents_telechargeables",
+      "cible": "Fichiers médias liés et fichiers suivis comme cibles d’alternatives.",
+      "source": "DOCUMENTS_TELECHARGEABLES",
+      "pourquoi": "Qualifier le fichier réel et le mode de consultation offert, quelle que soit la forme de l’adresse.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "SHADOW_DOM", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [{"code":"ATTRIBUTS","parametre":"href, type, download"},{"code":"FICHIER"}],
+      "justification": "Fichier à télécharger consultable avec un logiciel externe à la page web"
+    },
+    {
+      "id": "requetes_reseau",
+      "cible": "Ressources médias, scripts, fragments, destinations et documents liés.",
+      "source": "REQUETES_RESEAU",
+      "pourquoi": "Relier le type servi, la disponibilité, les redirections et les réponses au bon état et document.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [{"code":"ORIGINE"},{"code":"ATTRIBUTS","parametre":"url, type, statut, content-type"}],
+      "justification": "La technologie fonctionne de façon native dans des agents utilisateurs largement distribués qui sont, eux-mêmes, compatibles avec l’accessibilité"
+    },
+    {
+      "id": "en_tetes_http",
+      "cible": "En-têtes de la page et des documents intégrés ou suivis.",
+      "source": "EN_TETES_HTTP",
+      "pourquoi": "Recouper négociation, type et blocage avec les références et différences réellement liées au média ou à sa voie.",
+      "portees": ["DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [{"code":"ATTRIBUTS","parametre":"Content-Type, Content-Security-Policy, Vary, X-Frame-Options, Location"}],
+      "justification": "Retrouver dans le document les médias temporels et non temporels"
+    },
+    {
+      "id": "code_source",
+      "cible": "HTML servi avant scripts, dont les objets, paramètres et replis remplacés.",
+      "source": "CODE_SOURCE",
+      "pourquoi": "Comparer l’état initial au rendu et aux traces d’exécution. Un état initial compte lorsqu’il correspond à une condition d’usage offerte.",
+      "portees": ["CODE_SERVEUR", "DOCUMENT", "CADRES_MEME_ORIGINE", "CADRES_AUTRE_ORIGINE", "CHAQUE_ETAT", "CHAQUE_RENDU"],
+      "donnees": [{"code":"HTML","parametre":400000}],
+      "justification": "Retrouver dans le document les médias temporels et non temporels"
+    }
+  ],
+  "rendus": [
+    {"code":"NORMAL","justification":"Retrouver dans le document les médias temporels et non temporels"},
+    {"code":"CLAVIER","justification":"Vérifier le nom, le rôle, le paramétrage et les changements d’états des composants d’interface"},
+    {"code":"POINTEUR","justification":"Une alternative compatible avec une API d’accessibilité permet d’accéder aux mêmes fonctionnalités."},
+    {"code":"SURVOL_FOCUS","justification":"les zones mises à jour dynamiquement dans un lecteur vidéo sont correctement restituées"},
+    {"code":"TACTILE","justification":"Une alternative compatible avec une API d’accessibilité permet d’accéder aux mêmes fonctionnalités."},
+    {"code":"DUREE","justification":"les zones mises à jour dynamiquement dans un lecteur vidéo sont correctement restituées"},
+    {"code":"LECTEUR_ECRAN","justification":"Vérifier que la restitution d’un composant d’interface est correcte pour la ou les technologies d’assistance utilisées."},
+    {"code":"REPLI_MEDIA_NON_TEMPOREL","justification":"Un mécanisme permet de remplacer le média temporel ou non temporel par son alternative."}
+  ],
+  "etats": ["COOKIES_ACCEPTES", "COOKIES_REFUSES", "CHAQUE_COMPTE", "TAILLES_ECRAN", "ETATS_INTERACTIFS"],
+  "declencheurs": [
+    {"code":"MEDIA_EXTERNAL","justification":"Q-4.13-04, après les accès disponibles et toute question d’exploration plus spécifique."},
+    {"code":"AGENT_INCERTAIN","justification":"Demander le seul fait résiduel indiqué dans la couverture des questions."},
+    {"code":"INPUT_LISTENERS","justification":"E-01, classe de saisies non couverte.","lien":{"motif":"La saisie peut créer, modifier ou supprimer un média, une commande, un résultat ou une voie alternative.","verification":"Relier input ou change au gestionnaire, aux appels média, mutations, redessins ou réponses injectées, et aux classes de valeurs essayées."}},
+    {"code":"SENSITIVE_CONTROLS","justification":"E-02, résultat d’une action sensible non rejouée.","lien":{"motif":"Le résultat du contrôle peut produire ou modifier un média, son interface, sa sortie ou sa voie alternative.","verification":"Relier le contrôle aux gestionnaires, destinations, gabarits et réponses autorisées déjà observées."}},
+    {"code":"UNEXPLORED_CONTROLS","justification":"E-03, activation ordinaire non obtenue.","lien":{"motif":"Le contrôle peut révéler, lancer ou piloter le média, changer sa restitution, ouvrir l’alternative ou remplacer le média.","verification":"Recouper cible, contexte, gestionnaire y compris délégué, trace d’échec et effet attesté."}},
+    {"code":"TIMER_PENDING","justification":"E-04, échéance unique non atteinte.","lien":{"motif":"Le rappel différé peut changer un média, une commande, un résultat ou une voie alternative.","verification":"Rattacher la minuterie au rappel et à l’effet pertinent attesté, puis vérifier que l’échéance utile manque."}},
+    {"code":"INTERVAL_UNOBSERVED","justification":"E-05, cycle pertinent manquant.","lien":{"motif":"Un cycle peut changer de média, de vue, de fonction, de résultat restitué ou de voie alternative.","verification":"Recouper le rappel avec les mutations, redessins ou changements de source et les cycles réellement vus."}},
+    {"code":"IO_NOT_INTERSECTED","justification":"E-06, intersection non obtenue.","lien":{"motif":"L’observateur peut charger un média, son interface ou une alternative.","verification":"Associer cible et rappel à la source ou au gabarit, puis vérifier les tentatives de défilement et l’intersection manquante."}},
+    {"code":"UNEXECUTED_CODE","justification":"E-07, branche déjà téléchargée et non exécutée.","lien":{"motif":"La plage peut créer ou reconfigurer un média, son interface ou une voie alternative.","verification":"Lire la couverture et l’opération pertinente dans l’extrait relié à la page et à l’occurrence."}},
+    {"code":"UNLOADED_CHUNK_CODE","justification":"E-08, module conditionnel non reçu.","lien":{"motif":"Le module apporte un média, un lecteur, une commande ou une voie alternative.","verification":"Résoudre l’import, lire son effet dans la source, la route ou le manifeste et vérifier l’absence de chargement dans la trace."}},
+    {"code":"TEMPLATE_NOT_OBSERVED","justification":"E-09, insertion non observée.","lien":{"motif":"Le modèle contient ou produit un média, son interface, son alternative ou une commande d’accès ou de remplacement.","verification":"Relever le fragment et son rattachement à la page, puis vérifier son absence du rendu."}},
+    {"code":"CSP_ORIGIN_NOT_OBSERVED","justification":"E-10, origine autorisée et indépendamment référencée.","lien":{"motif":"L’origine autorisée peut livrer un média, un lecteur ou une alternative pour une branche identifiée sur cette page.","verification":"Recouper la directive avec une URL, une configuration ou un gabarit indépendant de la CSP, puis vérifier que l’usage n’a été ni observé ni déclaré."}},
+    {"code":"VARY_USER_AGENT","justification":"E-11, variante navigateur décisive non couverte.","lien":{"motif":"La négociation peut changer le média, le lecteur, ses fonctions ou sa voie alternative.","verification":"Rapprocher Vary de rechargements comparés, de routes différentes ou d’une sélection de lecteur attestée. Un simple écart de cache ne suffit pas."}},
+    {"code":"DECLARED_ELEMENT_NOT_FOUND","justification":"E-12, occurrence déclarée et introuvable.","lien":{"motif":"La déclaration vise un média, sa commande, son interface ou son alternative dans le périmètre.","verification":"Recouper page, version, états, adresses et tentatives d’apparition."}},
+    {"code":"DECLARATION_CONTREDITE","justification":"E-13, contradiction matérielle sur un fait décisif.","lien":{"motif":"La réponse contredite porte sur l’existence, l’usage, le périmètre, l’interface ou une voie du média.","verification":"Identifier la réponse et l’élément, puis le rendu, la configuration ou le signal de branche qui la contredit."}},
+    {"code":"FRAME_CONTENT_UNAVAILABLE","justification":"E-14, accès au document du cadre bloqué.","lien":{"motif":"Un indice précis rattache le cadre à un média, à son interface ou à une alternative.","verification":"Recouper URL, déclaration, configuration, cible de commande ou requêtes du document avec l’échec après les accès disponibles."}},
+    {"code":"CROSS_ORIGIN_CONTENT","justification":"E-15, volet domaine décisif pour la règle de périmètre du dossier.","lien":{"motif":"Une origine externe fournit une occurrence ou une voie précise pour laquelle le périmètre reste décisif.","verification":"Relier l’origine finale ou l’initiateur à son effet réel et à la règle applicable. Réutiliser les réponses de domaine et de contenu qui établissent déjà les faits exigés."}},
+    {"code":"INTERACTIVE_CANVAS","justification":"E-16, état graphique utile non rejoué.","lien":{"motif":"L’interaction avec un graphique candidat peut changer une commande, une information utile, un résultat, un média interne ou une voie alternative.","verification":"Rattacher les gestionnaires et appels graphiques à l’élément. Comparer les captures et l’interface accessible avant/après les classes d’actions essayées."}}
+  ],
+  "propositions": []
+}

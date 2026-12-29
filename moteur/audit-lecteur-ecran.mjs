@@ -15,7 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chargerConfig, chargerCritere, chargerRegistres, statutDe } from './lib/criteres.mjs';
 import { executerCollecteEtage1 } from './lib/collecte-etage1.mjs';
-import { executerCollecteLecteurEcran } from './lib/lecteur-ecran/index.mjs';
+import { executerCollecteLecteurEcran, resoudrePiloteAuto } from './lib/lecteur-ecran/index.mjs';
 import { preparerElementsCritere, construirePromptCritere, appelerAgentIa, validerEtSecuriserSortieAgent } from './lib/agent-rgaa.mjs';
 import { genererFichesEscalade, formaterFichesMarkdown, appliquerReponsesFermees } from './lib/escalade-humaine.mjs';
 
@@ -63,14 +63,17 @@ function calculerMetriques(rapport) {
 export async function executerAudit({
   url,
   criteresIds = ['1.3', '4.13', '5.6', '10.8'],
-  pilote = 'orca-linux',
+  pilote = 'auto',
   baseReference = 'rgaa-defaut',
   ia = 'claude',
   reponsesHumainPath = null,
   replayNvdaPath = null,
+  workerUrl = process.env.NVDA_WORKER_URL || null,
+  workerToken = process.env.WORKER_TOKEN || '',
   sortieDir = null,
   journal = m => console.log(m),
 }) {
+  const piloteEffectif = resoudrePiloteAuto(pilote);
   const t0 = Date.now();
   const log = m => journal(`${String(Math.round((Date.now() - t0) / 1000)).padStart(3)} s  ${m}`);
   const config = await chargerConfig(RACINE);
@@ -96,11 +99,13 @@ export async function executerAudit({
 
   // 3. Étage 2 : Pilote lecteur d'écran ciblé (uniquement sur les candidats du planEntonnoir)
   const resultatLecteurEcran = await executerCollecteLecteurEcran({
-    pilote,
+    pilote: piloteEffectif,
     url,
     parcours: collecte.planEntonnoir.parcoursEtage2,
     baseReference,
     fichierReplay: replayNvdaPath,
+    workerUrl: workerUrl || undefined,
+    workerToken,
     journal: log,
   });
 
@@ -112,7 +117,7 @@ export async function executerAudit({
   const rapport = {
     url,
     date: new Date().toISOString(),
-    pilote,
+    pilote: piloteEffectif,
     baseReference,
     environnementLecteurEcran: resultatLecteurEcran.environnement,
     ia,
@@ -255,18 +260,20 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const opt = (n, d = null) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
   const url = args.find(a => /^https?:/.test(a));
   if (!url) {
-    console.error('Usage : node moteur/audit-lecteur-ecran.mjs <url> [--criteres 1.3,4.13,5.6,10.8] [--pilote orca-linux|nvda-at-driver|nvda-replay|aucun] [--base-reference rgaa-defaut|linux-orca] [--ia claude|codex|aucune] [--reponses-humain f.json] [--sortie dir]');
+    console.error('Usage : node moteur/audit-lecteur-ecran.mjs <url> [--criteres 1.3,4.13,5.6,10.8] [--pilote auto|nvda-windows|nvda-worker|orca-linux|nvda-at-driver|nvda-replay|aucun] [--base-reference rgaa-defaut|linux-orca] [--ia claude|codex|aucune] [--worker-url http://ip:9235] [--reponses-humain f.json] [--sortie dir]');
     process.exit(2);
   }
   const criteresIds = opt('--criteres', '1.3,4.13,5.6,10.8').split(',').map(s => s.trim()).filter(Boolean);
   await executerAudit({
     url,
     criteresIds,
-    pilote: opt('--pilote', 'orca-linux'),
+    pilote: opt('--pilote', 'auto'),
     baseReference: opt('--base-reference', 'rgaa-defaut'),
     ia: opt('--ia', 'claude'),
     reponsesHumainPath: opt('--reponses-humain'),
     replayNvdaPath: opt('--replay-nvda'),
+    workerUrl: opt('--worker-url', process.env.NVDA_WORKER_URL || null),
+    workerToken: opt('--worker-token', process.env.WORKER_TOKEN || ''),
     sortieDir: opt('--sortie'),
   });
 }
