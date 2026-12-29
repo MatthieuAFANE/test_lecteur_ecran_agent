@@ -4,10 +4,12 @@ PoC de **moteur d'audit RGAA 4.1.2 autonome avec pilote lecteur d'écran** et **
 
 ## Objectif
 
-Maximiser l'autonomie des agents IA sur les critères RGAA exigeant une vérification de restitution lecteur d'écran, **sans jamais sacrifier la rigueur RGAA** :
-- **Étage 1 (DOM + AOM Playwright, coût ~0)** : traite seul les voies HTML natives sûres (`<img alt>`, `<table><th>`, ornements décoratifs) et les défauts manifestes sans lancer de lecteur d'écran.
-- **Étage 2 (Pilote `LECTEUR_ECRAN` ciblé + Agent IA avec `SKILL.md` / `tags.json` de la fabrique)** : exécute un vrai lecteur d'écran uniquement sur les éléments qui le demandent (`<canvas>`, `role="table"`, contenus cachés révélés par action, lecteurs média & zones `aria-live`), produit des relevés structurés conformes au code `ETATS_ARIA` (points 4 à 8 de `registres/donnees.json`), et laisse l'agent trancher en autonomie.
+Maximiser l'autonomie des agents IA sur les critères RGAA exigeant une vérification de restitution lecteur d'écran, **sans jamais sacrifier la rigueur RGAA** (même environnement et même navigateur **Firefox** entre l'extraction et la restitution) :
+- **Étage 1 (DOM + `ariaSnapshot` Playwright Firefox, coût ~0)** : traite seul les voies HTML natives sûres (`<img alt>`, `<table><th>`, ornements décoratifs) et les défauts manifestes sans lancer de lecteur d'écran.
+- **Étage 2 (Pilote `LECTEUR_ECRAN` ciblé + Agent IA avec `SKILL.md` / `tags.json` de la fabrique)** : exécute un vrai lecteur d'écran (**NVDA FR + Firefox** sur Windows ; Orca FR + Firefox sous Linux pour banc local) uniquement sur les éléments qui le demandent (`<canvas>`, `role="table"`, contenus cachés révélés par action, lecteurs média & zones `aria-live`), produit des relevés structurés conformes au code `ETATS_ARIA` (points 4 à 8 de `registres/donnees.json`), et laisse l'agent trancher en autonomie.
 - **Étage 3 (Escalade humaine prémâchée en dernier recours)** : déclenchée uniquement sur les `AV` résiduels (éléments opaques, échecs d'instrumentation, ou restitution hors base de référence RGAA). Génère `FICHES-HUMAIN.md` / `fiches-humain.json` avec capture, protocole pas-à-pas NVDA/VoiceOver, choix fermés `siReponse` (résolution à **0 token**) et option de copier-coller du Visualiseur de parole NVDA.
+
+> **Tu reprends le projet sur ton PC Windows ?** Suis directement **[REPRISE-WINDOWS.md](REPRISE-WINDOWS.md)**.
 
 ## Lot de critères testés
 
@@ -81,27 +83,36 @@ node banc-test/lancer-test.mjs --pilote orca-linux --base-reference linux-orca -
 ## Arborescence
 
 ```
-config.json                                 ← chemins lecture seule vers rgaa-fabrique-* et base RGAA
+REPRISE-WINDOWS.md                          ← guide complet de reprise sur ton PC Windows (+ prompt agent)
+config.json                                 ← chemins vers rgaa-fabrique-* (avec repli auto sur fabrique-lot/)
+fabrique-lot/                               ← copie portable des 4 critères (1.3, 4.13, 5.6, 10.8) + registres
 docs/ETUDE-RGAA-LECTEUR-ECRAN.md            ← étude complète (pistes retenues/écartées, matrice 13 thèmes DINUM)
 moteur/
-├── audit-lecteur-ecran.mjs                 ← CLI principal (entonnoir 3 étages + métriques d'autonomie)
+├── audit-lecteur-ecran.mjs                 ← CLI principal (entonnoir 3 étages + cohérence Firefox + métriques)
 └── lib/
     ├── criteres.mjs                        ← charge SKILL.md, tags.json, tri.json, collecte.json, registres
-    ├── collecte-etage1.mjs                 ← collecte Playwright DOM/AOM/états + routeur d'entonnoir
+    ├── collecte-etage1.mjs                 ← collecte Playwright Firefox + ariaSnapshot + routeur d'entonnoir
     ├── agent-rgaa.mjs                      ← exécution Claude/Codex + garde-fou anti-hallucination & base RGAA
     ├── escalade-humaine.mjs                ← génération FICHES-HUMAIN.md + fermeture 0 token (siReponse)
     └── lecteur-ecran/
-        ├── index.mjs                       ← façade multi-pilotes
-        ├── pilote-orca-linux.mjs           ← lanceur Xvfb + D-Bus + Orca FR + Firefox + AT-SPI2
-        ├── _runner-orca-interne.mjs        ← exécution ciblée des parcours (canvas, table, accordéon, média/live)
-        └── pilote-nvda-at-driver.mjs       ← client Windows NVDA JSON-RPC + mode replay
+        ├── index.mjs                       ← façade multi-pilotes (auto|nvda-windows|nvda-worker|orca-linux...)
+        ├── pilote-nvda-windows.mjs         ← pilote natif Windows Firefox + NVDA (+ parseur nvda.log)
+        ├── pilote-nvda-worker.mjs          ← client HTTP distant (collecte unifiée /collecter-et-mesurer)
+        ├── pilote-orca-linux.mjs           ← lanceur Linux Xvfb + D-Bus + Orca FR + Firefox + AT-SPI2
+        ├── _runner-orca-interne.mjs        ← exécution ciblée des parcours sous Orca
+        └── pilote-nvda-at-driver.mjs       ← client bas niveau TCP + mode replay
+worker-windows/
+└── serveur-worker.mjs                      ← serveur HTTP Windows FIFO (GET /sante, POST /mesurer & /collecter-et-mesurer)
 pilotes/
-├── atspi_probe.py                          ← sonde AT-SPI2 Python (rôles, états, Table/TableCell, ID DOM)
-└── nvda-addon/                             ← add-on Python NVDA Windows (hook parole + IAccessible2)
+├── atspi_probe.py                          ← sonde AT-SPI2 Python (Linux)
+└── nvda-addon/                             ← add-on Python NVDA Windows (pre_speech + treeInterceptor + IA2)
+scripts/windows/
+├── installer-windows.ps1                   ← installation 1-clic Windows (npm + Firefox + add-on NVDA)
+└── tester-nvda.ps1                         ← test 1-clic Windows avec vrai NVDA + Firefox
 banc-test/
 ├── site/index.html                         ← page de test multi-critères (C, NC, AV opaque)
 ├── attendu.json                            ← vérité terrain (étages & verdicts attendus)
 ├── reponses-humain-exemple.json            ← exemple de réponse 1 clic refermant l'AV résiduel
-└── lancer-test.mjs                         ← serveur local + exécution + scoring automatique
-tests/moteur.test.mjs                       ← suite de tests unitaires Node
+└── lancer-test.mjs                         ← serveur local + exécution + scoring + affichage phrases NVDA/Orca
+tests/moteur.test.mjs                       ← suite de 8 tests unitaires Node
 ```
